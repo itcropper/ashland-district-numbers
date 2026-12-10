@@ -13,17 +13,16 @@
    PICTURE: the opening spread of three headline figures under a full-width headline; then each chapter's chart breaking wider than the text.
    COLOUR and TYPE: white and near-black ink, slate blue for Ashland's numbers, ochre for the district's, red only for losses and the 8% line. Source Serif 4 for story, Inter for charts and labels.
    LAYOUT: 680px story column, 1040px figures, full-bleed part bands, sticky chapter rail above 900px. */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--ink2:light-dark(#555b60,#a9b4bb);--rule:light-dark(#dcdcdc,#2a3a43);
---panel:light-dark(#eef3f5,#17242b);--band:light-dark(#e3ecf0,#18303b);--red:light-dark(#d0110a,#ff5a4e);
---c0:light-dark(#2e6f8e,#6fb3d6);--c1:light-dark(#c27a12,#e6a341);--c2:light-dark(#4f8a4b,#86c27f);--c3:light-dark(#7a5ea8,#b39ae0);--c4:light-dark(#8a8a8a,#9aa5ab);
---color-fg:var(--ink);--color-fg-muted:var(--ink2);--color-bg:var(--bg);--color-panel:var(--panel);--color-border-line:var(--rule);--color-ok:light-dark(#2d7a3a,#7ccf86);--color-bad:var(--red);
---cds-text-secondary:var(--ink2);--cds-chart-axis:light-dark(#b9bec2,#3c4d57);--cds-chart-grid:light-dark(#ececec,#22323b);--cds-chart-muted:light-dark(#b7bcc0,#56666f);--cds-chart-reference:light-dark(#7d8489,#8394a0);--cds-chart-status-critical:var(--red);
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#121212;--ink2:#555b60;--rule:#dcdcdc;
+--panel:#eef3f5;--band:#e3ecf0;--red:#d0110a;
+--c0:#2e6f8e;--c1:#c27a12;--c2:#4f8a4b;--c3:#7a5ea8;--c4:#8a8a8a;
+--color-fg:var(--ink);--color-fg-muted:var(--ink2);--color-bg:var(--bg);--color-panel:var(--panel);--color-border-line:var(--rule);--color-ok:#2d7a3a;--color-bad:var(--red);
+--cds-text-secondary:var(--ink2);--cds-chart-axis:#b9bec2;--cds-chart-grid:#ececec;--cds-chart-muted:#b7bcc0;--cds-chart-reference:#7d8489;--cds-chart-status-critical:var(--red);
 --cds-surface-popover:var(--bg);--cds-border:var(--rule);--cds-shadow-popover:0 4px 18px rgb(0 0 0/.14);--cds-radius:6px;--cds-font-weight-medium:600;
 --font-anthropic-sans:Inter,system-ui,sans-serif;--font-anthropic-serif:"Source Serif 4",Georgia,serif;
 --cds-font-size-caption:13px;--cds-font-size-body:16px;--cds-font-size-heading:20px;--cds-font-size-title:30px;--cds-gap-xs:6px;--cds-gap-sm:10px;--cds-gap-md:16px;--cds-gap-lg:24px;--cds-gap-xl:40px;--cds-pad-lg:20px;
 --sans:Inter,system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -144,7 +143,7 @@ details.nums summary:hover,summary:focus-visible{color:var(--ink);border-color:v
 .slider{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:10px 0;font:14px var(--sans)}
 .slider input{flex:1 1 220px;accent-color:var(--c0);min-height:44px}
 .part{background:var(--band);margin:clamp(36px,6vw,72px) 0 0}
-.part.alt{background:light-dark(#efe9df,#2a2620)}
+.part.alt{background:#efe9df}
 .part-in{max-width:1040px;margin:0 auto;padding:clamp(40px,7vw,96px) max(4vw,16px)}
 .part-n{font:italic 400 clamp(20px,2.4vw,26px)/1 var(--serif);color:var(--red);margin:0 0 12px}
 .part h2{font:700 clamp(36px,6vw,64px)/1.02 var(--serif);letter-spacing:-.02em;margin:0 0 18px;max-width:14ch;text-wrap:balance}
