@@ -359,8 +359,8 @@ details.nums summary:hover,summary:focus-visible{color:var(--ink);border-color:v
   <div class="key"><span class="label">From the plan's staffing changes</span><div class="figs"><div class="fig a"><span class="n">$1.42M</span></div></div><p>About 30% of the total</p></div>
 </div>
 <h3>Where the $4.83 million comes from</h3>
-<div class="legend"><span><i class="sw" style="background-color:var(--cds-chart-muted)"></i>Already identified (baseline)</span><span><i class="sw" data-color="0"></i>The plan's staffing changes, net</span></div>
-<div class="chart short" data-draw="savingsstack" data-source="savings" role="img" aria-label="The $4.82 million in yearly savings split into $3.4 million of baseline savings and $1.42 million from the plan"></div>
+<div class="legend"><span><i class="sw" style="background-color:var(--ink2)"></i>Total net recurring savings</span><span><i class="sw" style="background-color:var(--cds-chart-muted)"></i>Already identified, not from the plan</span><span><i class="sw" data-color="0"></i>What the plan's staffing changes save</span><span><i class="sw dash" style="border-top-color:var(--cds-chart-reference)"></i>Running total</span></div>
+<div class="chart" data-draw="savingsstack" data-source="savings" role="img" aria-label="Bridge from the $4.82 million total, removing $3.4 million of baseline savings, to $1.42 million from the plan"></div>
 <p class="muted">The Identified Savings tab totals $4,823,308; the executive summary gives $4.834 million, about $11,000 more. The plan's segment is $1,890,308 of position reductions less $467,000 for new positions.</p>
 
 <h3>The $3.4 million already identified</h3>
@@ -6823,43 +6823,40 @@ dash.draw('savingsbars', function (el) {
     .text(function (r) { return (r.amount < 0 ? '−$' : '$') + d3.format(',.2f')(Math.abs(r.amount) / 1e6) + 'M'; });
 });
 
-// Savings split: baseline vs the plan, one stacked bar
+// Savings bridge: from the $4.82M total down to what the plan itself saves
 dash.draw('savingsstack', function (el) {
   const rows = AS.ok('savings');
   if (!rows) { AS.empty(el, 'This chart could not load its data.'); return; }
+  const total = d3.sum(rows, function (r) { return r.amount; });
   const base = rows.filter(function (r) { return r.group !== 'Plan'; });
-  const plan = d3.sum(rows.filter(function (r) { return r.group === 'Plan'; }), function (r) { return r.amount; });
-  const segs = base.map(function (r) { return { label: r.part.replace('2024-25 staffing reductions', '2024-25 staff cuts').replace(' savings', ''), v: r.amount, plan: false }; })
-    .concat([{ label: 'The plan', v: plan, plan: true }]);
-  const total = d3.sum(segs, function (s) { return s.v; });
-  const W = el.clientWidth || 600, narrow = W < 560, m = { t: 40, r: 4, b: 46, l: 4 }, H = 160;
+  const plan = total - d3.sum(base, function (r) { return r.amount; });
+  const short = { '2024-25 staffing reductions': '2024-25 staff cuts', 'Insurance savings': 'Insurance change', 'PERS savings': 'PERS rate cut' };
+  const steps = [{ k: 'Total in the savings tab', lo: 0, hi: total, v: total, kind: 'total' }];
+  let run = total;
+  base.forEach(function (r) { steps.push({ k: short[r.part] || r.part, lo: run - r.amount, hi: run, v: -r.amount, kind: 'base' }); run -= r.amount; });
+  steps.push({ k: 'Left: the plan', lo: 0, hi: plan, v: plan, kind: 'plan' });
+  const W = el.clientWidth || 600, narrow = W < 560, m = { t: 22, r: 8, b: narrow ? 44 : 34, l: 8 }, H = 280;
   el.replaceChildren();
   const svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('height', H);
-  const x = d3.scaleLinear().domain([0, total]).range([m.l, W - m.r]);
-  const barY = m.t + 4, barH = 44;
-  let acc = 0;
+  const x = d3.scaleBand().domain(steps.map(function (s) { return s.k; })).range([m.l, W - m.r]).padding(0.3);
+  const y = d3.scaleLinear().domain([0, 5.2e6]).range([H - m.b, m.t]);
   const tip = AS.tip(el);
-  segs.forEach(function (s, i) {
-    const x0 = x(acc), x1 = x(acc + s.v); acc += s.v;
-    svg.append('rect').attr('x', x0).attr('y', barY).attr('width', Math.max(0, x1 - x0 - 2)).attr('height', barH)
-      .style('fill', s.plan ? AS.color(0) : 'var(--cds-chart-muted)')
-      .on('pointermove', function (ev) { tip.show(ev, [s.label, '$' + d3.format(',')(Math.round(s.v)), d3.format('.0%')(s.v / total) + ' of the total']); }).on('pointerleave', tip.hide);
-    const w = x1 - x0;
-    if (w <= (narrow ? 44 : 60)) svg.append('text').attr('x', (x0 + x1) / 2).attr('y', barY - 6).attr('text-anchor', 'middle').style('font-size', '11.5px').style('fill', 'var(--ink2)').text(s.label + ' $' + d3.format('.1f')(s.v / 1e6) + 'M');
-    if (w > (narrow ? 44 : 60)) {
-      svg.append('text').attr('x', x0 + 8).attr('y', barY + 19).style('fill', s.plan ? '#fff' : 'var(--ink)').style('font-weight', 600).text('$' + d3.format('.2f')(s.v / 1e6) + 'M');
-      svg.append('text').attr('x', x0 + 8).attr('y', barY + 35).style('fill', s.plan ? '#fff' : 'var(--ink)').style('font-size', '11.5px').text(narrow && !s.plan ? '' : s.label);
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-axis)');
+  steps.forEach(function (s, i) {
+    const fill = s.kind === 'plan' ? AS.color(0) : (s.kind === 'total' ? 'var(--ink2)' : 'var(--cds-chart-muted)');
+    svg.append('rect').attr('x', x(s.k)).attr('width', x.bandwidth()).attr('y', y(s.hi)).attr('height', y(s.lo) - y(s.hi)).style('fill', fill)
+      .on('pointermove', function (ev) { tip.show(ev, [s.k, (s.v < 0 ? '−$' : '$') + d3.format(',')(Math.round(Math.abs(s.v))), d3.format('.0%')(Math.abs(s.v) / total) + ' of the total']); }).on('pointerleave', tip.hide);
+    if (i < steps.length - 1) {
+      const next = steps[i + 1], yv = s.kind === 'total' ? y(s.hi) : y(s.lo);
+      svg.append('line').attr('x1', x(s.k) + x.bandwidth()).attr('x2', x(next.k)).attr('y1', yv).attr('y2', yv).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
     }
+    svg.append('text').attr('x', x(s.k) + x.bandwidth() / 2).attr('y', y(s.hi) - 6).attr('text-anchor', 'middle').style('font-weight', 600)
+      .style('fill', s.kind === 'plan' ? AS.color(0) : 'var(--ink)').text((s.v < 0 ? '−' : '') + '$' + d3.format('.2f')(Math.abs(s.v) / 1e6) + 'M');
   });
-  const xb = x(total - plan);
-  function bracket(a, b, y, txt, color, below) {
-    const d = below ? 6 : -6;
-    svg.append('path').attr('d', 'M' + (a + 1) + ',' + (y - d) + 'V' + y + 'H' + (b - 3) + 'V' + (y - d)).style('fill', 'none').style('stroke', color).style('stroke-width', 1.5);
-    svg.append('text').attr('x', (a + b) / 2).attr('y', below ? y + 16 : y - 6).attr('text-anchor', 'middle').style('font-weight', 600).style('fill', color).text(txt);
-  }
-  bracket(m.l, xb, barY + barH + 10, 'Already identified: $3.40M (70%)', 'var(--ink2)', true);
-  bracket(xb, W - m.r, barY + barH + 10, narrow ? 'Plan: $1.42M' : 'The plan: $1.42M (30%)', AS.color(0), true);
-  svg.append('text').attr('x', m.l).attr('y', 16).style('font-weight', 600).style('fill', 'var(--ink)').text('Identified Savings tab, net recurring: $' + d3.format('.2f')(total / 1e6) + 'M');
+  const ax = svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).tickSize(0));
+  ax.select('.domain').remove();
+  ax.selectAll('text').attr('dy', '1.2em').style('font-weight', function (d) { return d === 'Left: the plan' ? 600 : null; })
+    .call(function (t) { if (narrow) t.each(function (d) { const el2 = d3.select(this), w = d.split(' '); if (w.length > 2) { el2.text(null); el2.append('tspan').attr('x', 0).attr('dy', '1.2em').text(w.slice(0, 2).join(' ')); el2.append('tspan').attr('x', 0).attr('dy', '1.1em').text(w.slice(2).join(' ')); } }); });
 });
 
 // The plan's salary savings by year in the cash flow
