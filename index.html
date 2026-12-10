@@ -47,6 +47,16 @@ a{color:inherit}
 .flag{display:block;background:#f9eeda;border-left:3px solid var(--c1);padding:9px 12px;font:14px/1.5 var(--sans);border-radius:0 4px 4px 0}
 .flag b{font-weight:600}
 @media(max-width:520px){.find>li{padding-left:40px}.find>li::before{font-size:28px}}
+.brief{list-style:none;counter-reset:b;padding:0;margin:4px auto 0}
+.brief li{counter-increment:b;position:relative;padding:9px 0 9px 34px;border-top:1px solid var(--rule);margin:0;font:15.5px/1.45 var(--sans)}
+.brief li::before{content:counter(b);position:absolute;left:0;top:8px;font:700 19px/1.2 var(--serif);color:var(--red)}
+.brief a{text-decoration:none;color:var(--ink2)}.brief a b{color:var(--ink)}
+.brief a:hover b,.brief a:focus-visible b{text-decoration:underline}
+.brief a::after{content:" →";color:var(--red)}
+.rail .scroll.fl{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40px);mask-image:linear-gradient(90deg,transparent 0,#000 40px)}
+.rail .scroll.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.rail .scroll.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent)}
+.find>li{scroll-margin-top:64px}
 </style>
 </head>
 <body class="as">
@@ -104,7 +114,7 @@ a{color:inherit}
 .rail a:hover,.rail a.on{color:var(--ink);border-bottom-color:var(--red)}
 .rail a:focus-visible{outline:2px solid var(--c0);outline-offset:-2px}
 </style>
-<nav class="rail" aria-label="Chapters"><div class="scroll"><a href="#ch-findings" data-ch="ch-findings">Findings</a><a href="#ch-projection" data-ch="ch-projection"><b>1</b> Projection</a><a href="#ch-record" data-ch="ch-record"><b>2</b> Track record</a><a href="#ch-why" data-ch="ch-why"><b>3</b> Why enrollment falls</a><a href="#ch-funding" data-ch="ch-funding"><b>4</b> State funding</a><a href="#ch-cashflow" data-ch="ch-cashflow"><b>5</b> Cash flow</a><a href="#ch-savings" data-ch="ch-savings"><b>6</b> Savings</a><a href="#ch-affected" data-ch="ch-affected"><b>7</b> Who is affected</a><a href="#ch-ww" data-ch="ch-ww"><b>8</b> Willow Wind</a><a href="#ch-caveats" data-ch="ch-caveats">What would change this</a><a href="#appendix" data-ch="appendix">Data and code</a></div></nav>
+<nav class="rail" aria-label="Chapters"><div class="scroll"><a href="#ch-findings" data-ch="ch-findings">Findings</a><a href="#ch-projection" data-ch="ch-projection"><b>1</b> Projection</a><a href="#ch-record" data-ch="ch-record"><b>2</b> Track record</a><a href="#ch-why" data-ch="ch-why"><b>3</b> Why enrollment falls</a><a href="#ch-funding" data-ch="ch-funding"><b>4</b> State funding</a><a href="#ch-cashflow" data-ch="ch-cashflow"><b>5</b> Cash flow</a><a href="#ch-savings" data-ch="ch-savings"><b>6</b> Savings</a><a href="#ch-affected" data-ch="ch-affected"><b>7</b> Who is affected</a><a href="#ch-ww" data-ch="ch-ww"><b>8</b> Alternative education</a><a href="#ch-fdetail" data-ch="ch-fdetail">Findings in detail</a><a href="#ch-caveats" data-ch="ch-caveats">Caveats</a><a href="#appendix" data-ch="appendix">Data and code</a></div></nav>
 
 <style>
 main{padding-bottom:40px}
@@ -185,53 +195,17 @@ details.nums summary:hover,summary:focus-visible{color:var(--ink);border-color:v
 </section>
 
 <section class="chapter" id="ch-findings">
-<header class="ch-head" style="grid-template-columns:1fr"><h2 id="findings">Findings in the district's documents</h2></header>
-<p class="srcline">Documents: Five-year cash flow, Grade Banded Model (Nov 23, 2026). Summary of Five Year Cash Flow, Grade Banded Model (Nov 23, 2026), with its Identified Savings tab. Enrollment projections 2026-31. ADM Funding Analysis. Summary of Expenditures by Location (Nov 23, 2026). All five were released through a public records request in December 2026. Executive summary of the proposal (Nov 16, 2026).</p>
-<ol class="find">
-<li>
-  <h3>The state funding share for 2027-28 on is a fixed number, lower than the enrollment projection implies</h3>
-  <p>The cash flow sets Ashland's share of the State School Fund at 0.49% for 2027-28 through 2030-31, down from 0.56% in 2026-27. It is typed in, not calculated. Next to it, the sheet divides Ashland ADM (2,771.43) by state ADM (665,340), which gives 0.42%; neither figure produces 0.49%. The assumptions report says the share went from .57% to .49% "to adjust for the projected downward trend in enrollment." The enrollment projections released at the same time fall 2.4% from 2026-27 to 2027-28. The share falls 12.5%. If the share followed the enrollment projections, it would not reach 0.49% until 2030-31, and 2027-28 revenue would be about $3.5 million higher. Each 0.01 percentage point is about $611,000 in 2027-28, rising to about $697,000 by 2030-31. <span class="tag">Fact</span> <span class="tag">Model</span></p>
-  <p class="where">Cash flow, sheet "FYE 2026 thru 2030," cells B130 and B198 (ADM figures in F130 to F133). Assumptions report, Summary tab, cell B18.</p>
-  <span class="flag"><b>Worth a closer look:</b> how 0.49% was calculated, whether it includes students expected to leave because of the plan, and whether it accounts for statewide enrollment falling too, which raises Ashland's share.</span>
-</li>
-<li>
-  <h3>$3.4 million of the $4.82 million in yearly savings is not from the plan</h3>
-  <p>The Identified Savings tab builds the $4.82 million net recurring savings from two parts. $3.4 million is labeled "Ongoing Baseline Savings": the 2024-25 staffing reductions ($2.2 million), the insurance change that took effect in October 2026 ($0.9 million) and lower state PERS rates for 2027-29 ($0.3 million). The tab calls the $2.2 million "the foundation of the projections." The plan's additional staffing reductions are $1.89 million, less $467,000 for new positions, or $1.42 million net. The cash flow takes $1,434,000 out of 2027-28 salaries, within $11,000 of the plan's net, so the cash flow itself does not count the baseline savings twice. The executive summary itself notes that "historical savings cannot be added without checking for overlap." <span class="tag">Fact</span></p>
-  <p class="where">Assumptions report, Identified Savings tab, cells Z26 to Z30 (baseline detail in J3 to Q5). Cash flow row 85.</p>
-  <span class="flag"><b>Worth a closer look:</b> which figure describes what the plan saves, and whether the $3.4 million is already counted in the 2025-26 and 2026-27 budgets.</span>
-</li>
-<li>
-  <h3>A second $467,004 salary reduction appears in 2028-29</h3>
-  <p>The cash flow takes a further $38,917 a month out of 2028-29 salaries ($116,751 in June), or $467,004 for the year. That is the same amount as the $467,000 in new positions listed in the Identified Savings tab, which the 2027-28 reduction already nets out. Neither file says what the 2028-29 reduction is. Because each year's salaries grow 6% from the year before, it carries into every later year. <span class="tag">Fact</span></p>
-  <p class="where">Cash flow row 112. Identified Savings tab, cell Z25.</p>
-  <span class="flag"><b>Worth a closer look:</b> what the 2028-29 reduction represents. If it is the new positions counted a second time, the projected savings from 2028-29 on are about $0.5 million a year too high.</span>
-</li>
-<li>
-  <h3>The enrollment projections move every class up at exactly the same size</h3>
-  <p>The projections hold kindergarten at 133 and move every K-5 class into the next grade at 100%. From 2028-29, the middle school's 6th-grade formula adds TRAILS' 5th graders while TRAILS also keeps them as its 6th graders, which counts about 11 to 13 students twice each year; a pure 100% roll-forward gives 2,044 in 2030-31 instead of 2,073. In state enrollment records for fall 2014 to 2025, Ashland's elementary and middle school classes grew at nearly every grade step. At the fall 2022-2025 rates, 2030-31 comes out at 895 K-5 students instead of 797, and 2,228 in total instead of 2,073. Tested on 2006-2016, the 100% method came in low every time: 3.7% after one year and 20.4% after five. Its 2030-31 K-5 figure is also below the low scenario in FLO Analytics' 2022 forecast for the district (846). <span class="tag">Fact</span> <span class="tag">Model</span></p>
-  <span class="flag"><b>Worth a closer look:</b> the 6th-grade formulas in cells H33, H45 and H57, and the executive summary's 2,057 students for 2030-31 against the file's 2,073.</span>
-</li>
-<li>
-  <h3>Formula funding has risen every year since 2021-22</h3>
-  <p>In the ADM Funding Analysis, formula funding (weighted enrollment times the per-student rate, local property taxes included) fell once, by $3.18 million in 2021-22, when weighted enrollment dropped 11.3%. It has risen every year since, by 29.8% from 2021-22 to 2026-27. The sheet's "loss in funding of" $6,192,876 compares 2026-27 with a scenario that holds weighted enrollment at 3,300, a level last reached in 2019-20. <span class="tag">Fact</span></p>
-  <span class="flag"><b>Worth a closer look:</b> 2022-23 and 2023-24 show identical weighted enrollment (2,929.58). That may be the state's prior-year funding rule or a copy error.</span>
-</li>
-<li>
-  <h3>Even with the plan, the cash flow ends 2030-31 below the 8% target</h3>
-  <p>The assumptions report raises salaries 6% a year ("COLA and Step") and associated payroll 5% a year, while the State School Fund grows 9.7% per two-year budget, or about 4.7% a year. With the plan in place, the projected reserve is 8.3%, 8.1%, 8.5% and then 7.5% in 2030-31, $221,929 under the target. Salary rows from 2028-29 on are labeled "3% inc," but the formulas and the assumptions report both use 6%. <span class="tag">Fact</span></p>
-  <p class="where">Assumptions report, Summary tab, rows 16, 25 and 31 to 34.</p>
-  <span class="flag"><b>Worth a closer look:</b> how 6% a year compares with recent actual salary growth and current bargaining agreements.</span>
-</li>
-<li>
-  <h3>The cost sheet counts Willow Wind differently from the projections</h3>
-  <p>Summary of Expenditures by Location lists Willow Wind at 243 students ("ADMr, expected as of 8.11.26"). The enrollment projections count 207 full-time students, and the district's October 2026 count was 207 full-time plus 32 part-time. Bellview is also listed at exactly 243, so the two get identical shared-cost allocations. Shared costs and cost per student are spread by this count. Willow Wind also shows 1.74 specialist positions, against 3.42 to 4.46 at the other elementary sites, and is allocated $110,590 for transportation, though families generally transport their children. <span class="tag">Fact</span></p>
-  <span class="flag"><b>Worth a closer look:</b> whether the 243 is weighted by hours, and whether Willow Wind's 243 was copied from Bellview's row, and which schools' budgets carry special education services for Willow Wind students.</span>
-</li>
-<li>
-  <h3>The release models one option</h3>
-  <p>The cash flow and assumptions report cover only the grade-banded model. There is no version for keeping the current schools or for the other options the steering committee considered. The no-plan figures on this page start from the district's cash flow and add back the plan's salary reductions. <span class="tag">Fact</span> <span class="tag">Model</span></p>
-  <span class="flag"><b>Worth a closer look:</b> whether staff prepared cash flows for the other options.</span>
-</li>
+<header class="ch-head" style="grid-template-columns:1fr"><h2 id="findings">Eight findings in the district's documents</h2></header>
+<p class="srcline">From the five-year cash flow, its assumptions report, the enrollment projections, the funding analysis and the cost sheet, all released through a public records request in December 2026. Each links to the full finding, with cell references, near the end of the page.</p>
+<ol class="brief">
+<li><a href="#f1"><b>The state share is a fixed 0.49%.</b> Following the district's enrollment projection, 2027-28 would be about 0.55%, worth about $3.5 million.</a></li>
+<li><a href="#f2"><b>$3.4 million of the $4.82 million in savings is not from the plan.</b> The plan's staffing changes net $1.42 million.</a></li>
+<li><a href="#f3"><b>A second $467,004 salary cut appears in 2028-29.</b> It equals the new positions the 2027-28 cut already nets out.</a></li>
+<li><a href="#f4"><b>The enrollment projection moves every class up at 100%.</b> It also counts TRAILS 5th graders twice from 2028-29.</a></li>
+<li><a href="#f5"><b>Formula funding is up 29.8% since 2021-22.</b> It fell once, in the COVID year.</a></li>
+<li><a href="#f6"><b>Even with the plan, the reserve ends 2030-31 at 7.5%.</b> The target is 8%.</a></li>
+<li><a href="#f7"><b>The cost sheet lists Willow Wind at 243 students,</b> the same as Bellview. The projection counts 207.</a></li>
+<li><a href="#f8"><b>Only one option was modeled.</b> No cash flow for keeping the current schools or for the other options.</a></li>
 </ol>
 </section>
 
@@ -420,7 +394,7 @@ details.nums summary:hover,summary:focus-visible{color:var(--ink);border-color:v
 </section>
 
 <section class="chapter" id="ch-ww">
-<header class="ch-head"><span class="ch-n">8</span><h2 id="ww">Willow Wind in the data</h2></header>
+<header class="ch-head"><span class="ch-n">8</span><h2 id="ww">Comparing “Alternative Education” Programs Across Oregon Districts</h2></header>
 <p class="srcline">Sources: state enrollment records, fall 2014 to 2025; Summary of Expenditures by Location; enrollment projections 2026-31.</p>
 <p>Willow Wind is the district's K-8 alternative program, with a full-time program and a part-time program for registered homeschoolers. Families apply through a lottery. The state closed its institution record, which was listed as a program, in 2010, so its students are counted in the district's row with no school ID, together with part-time and online students. <span class="tag">Fact</span></p>
 <h3>Share of K-8 students in a district row or alternative school, fall 2025</h3>
@@ -440,6 +414,57 @@ details.nums summary:hover,summary:focus-visible{color:var(--ink);border-color:v
 <li>Specialist positions: Bellview 4.33, Helman 4.46, Walker 3.60, TRAILS 3.42, Willow Wind 1.74. <span class="tag">Fact</span></li>
 <li>Transportation of $110,590 is allocated to Willow Wind by enrollment, though its approval forms say families "in general" provide their transportation. <span class="tag">Fact</span></li>
 </ul>
+</section>
+
+<section class="chapter" id="ch-fdetail">
+<header class="ch-head" style="grid-template-columns:1fr"><h2 id="fdetail">Findings in detail</h2></header>
+<p class="srcline">Documents: Five-year cash flow, Grade Banded Model (Nov 23, 2026). Summary of Five Year Cash Flow, Grade Banded Model (Nov 23, 2026), with its Identified Savings tab. Enrollment projections 2026-31. ADM Funding Analysis. Summary of Expenditures by Location (Nov 23, 2026). All five were released through a public records request in December 2026. Executive summary of the proposal (Nov 16, 2026).</p>
+<ol class="find">
+<li id="f1">
+  <h3>The state funding share for 2027-28 on is a fixed number, lower than the enrollment projection implies</h3>
+  <p>The cash flow sets Ashland's share of the State School Fund at 0.49% for 2027-28 through 2030-31, down from 0.56% in 2026-27. It is typed in, not calculated. Next to it, the sheet divides Ashland ADM (2,771.43) by state ADM (665,340), which gives 0.42%; neither figure produces 0.49%. The assumptions report says the share went from .57% to .49% "to adjust for the projected downward trend in enrollment." The enrollment projections released at the same time fall 2.4% from 2026-27 to 2027-28. The share falls 12.5%. If the share followed the enrollment projections, it would not reach 0.49% until 2030-31, and 2027-28 revenue would be about $3.5 million higher. Each 0.01 percentage point is about $611,000 in 2027-28, rising to about $697,000 by 2030-31. <span class="tag">Fact</span> <span class="tag">Model</span></p>
+  <p class="where">Cash flow, sheet "FYE 2026 thru 2030," cells B130 and B198 (ADM figures in F130 to F133). Assumptions report, Summary tab, cell B18.</p>
+  <span class="flag"><b>Worth a closer look:</b> how 0.49% was calculated, whether it includes students expected to leave because of the plan, and whether it accounts for statewide enrollment falling too, which raises Ashland's share.</span>
+</li>
+<li id="f2">
+  <h3>$3.4 million of the $4.82 million in yearly savings is not from the plan</h3>
+  <p>The Identified Savings tab builds the $4.82 million net recurring savings from two parts. $3.4 million is labeled "Ongoing Baseline Savings": the 2024-25 staffing reductions ($2.2 million), the insurance change that took effect in October 2026 ($0.9 million) and lower state PERS rates for 2027-29 ($0.3 million). The tab calls the $2.2 million "the foundation of the projections." The plan's additional staffing reductions are $1.89 million, less $467,000 for new positions, or $1.42 million net. The cash flow takes $1,434,000 out of 2027-28 salaries, within $11,000 of the plan's net, so the cash flow itself does not count the baseline savings twice. The executive summary itself notes that "historical savings cannot be added without checking for overlap." <span class="tag">Fact</span></p>
+  <p class="where">Assumptions report, Identified Savings tab, cells Z26 to Z30 (baseline detail in J3 to Q5). Cash flow row 85.</p>
+  <span class="flag"><b>Worth a closer look:</b> which figure describes what the plan saves, and whether the $3.4 million is already counted in the 2025-26 and 2026-27 budgets.</span>
+</li>
+<li id="f3">
+  <h3>A second $467,004 salary reduction appears in 2028-29</h3>
+  <p>The cash flow takes a further $38,917 a month out of 2028-29 salaries ($116,751 in June), or $467,004 for the year. That is the same amount as the $467,000 in new positions listed in the Identified Savings tab, which the 2027-28 reduction already nets out. Neither file says what the 2028-29 reduction is. Because each year's salaries grow 6% from the year before, it carries into every later year. <span class="tag">Fact</span></p>
+  <p class="where">Cash flow row 112. Identified Savings tab, cell Z25.</p>
+  <span class="flag"><b>Worth a closer look:</b> what the 2028-29 reduction represents. If it is the new positions counted a second time, the projected savings from 2028-29 on are about $0.5 million a year too high.</span>
+</li>
+<li id="f4">
+  <h3>The enrollment projections move every class up at exactly the same size</h3>
+  <p>The projections hold kindergarten at 133 and move every K-5 class into the next grade at 100%. From 2028-29, the middle school's 6th-grade formula adds TRAILS' 5th graders while TRAILS also keeps them as its 6th graders, which counts about 11 to 13 students twice each year; a pure 100% roll-forward gives 2,044 in 2030-31 instead of 2,073. In state enrollment records for fall 2014 to 2025, Ashland's elementary and middle school classes grew at nearly every grade step. At the fall 2022-2025 rates, 2030-31 comes out at 895 K-5 students instead of 797, and 2,228 in total instead of 2,073. Tested on 2006-2016, the 100% method came in low every time: 3.7% after one year and 20.4% after five. Its 2030-31 K-5 figure is also below the low scenario in FLO Analytics' 2022 forecast for the district (846). <span class="tag">Fact</span> <span class="tag">Model</span></p>
+  <span class="flag"><b>Worth a closer look:</b> the 6th-grade formulas in cells H33, H45 and H57, and the executive summary's 2,057 students for 2030-31 against the file's 2,073.</span>
+</li>
+<li id="f5">
+  <h3>Formula funding has risen every year since 2021-22</h3>
+  <p>In the ADM Funding Analysis, formula funding (weighted enrollment times the per-student rate, local property taxes included) fell once, by $3.18 million in 2021-22, when weighted enrollment dropped 11.3%. It has risen every year since, by 29.8% from 2021-22 to 2026-27. The sheet's "loss in funding of" $6,192,876 compares 2026-27 with a scenario that holds weighted enrollment at 3,300, a level last reached in 2019-20. <span class="tag">Fact</span></p>
+  <span class="flag"><b>Worth a closer look:</b> 2022-23 and 2023-24 show identical weighted enrollment (2,929.58). That may be the state's prior-year funding rule or a copy error.</span>
+</li>
+<li id="f6">
+  <h3>Even with the plan, the cash flow ends 2030-31 below the 8% target</h3>
+  <p>The assumptions report raises salaries 6% a year ("COLA and Step") and associated payroll 5% a year, while the State School Fund grows 9.7% per two-year budget, or about 4.7% a year. With the plan in place, the projected reserve is 8.3%, 8.1%, 8.5% and then 7.5% in 2030-31, $221,929 under the target. Salary rows from 2028-29 on are labeled "3% inc," but the formulas and the assumptions report both use 6%. <span class="tag">Fact</span></p>
+  <p class="where">Assumptions report, Summary tab, rows 16, 25 and 31 to 34.</p>
+  <span class="flag"><b>Worth a closer look:</b> how 6% a year compares with recent actual salary growth and current bargaining agreements.</span>
+</li>
+<li id="f7">
+  <h3>The cost sheet counts Willow Wind differently from the projections</h3>
+  <p>Summary of Expenditures by Location lists Willow Wind at 243 students ("ADMr, expected as of 8.11.26"). The enrollment projections count 207 full-time students, and the district's October 2026 count was 207 full-time plus 32 part-time. Bellview is also listed at exactly 243, so the two get identical shared-cost allocations. Shared costs and cost per student are spread by this count. Willow Wind also shows 1.74 specialist positions, against 3.42 to 4.46 at the other elementary sites, and is allocated $110,590 for transportation, though families generally transport their children. <span class="tag">Fact</span></p>
+  <span class="flag"><b>Worth a closer look:</b> whether the 243 is weighted by hours, and whether Willow Wind's 243 was copied from Bellview's row, and which schools' budgets carry special education services for Willow Wind students.</span>
+</li>
+<li id="f8">
+  <h3>The release models one option</h3>
+  <p>The cash flow and assumptions report cover only the grade-banded model. There is no version for keeping the current schools or for the other options the steering committee considered. The no-plan figures on this page start from the district's cash flow and add back the plan's salary reductions. <span class="tag">Fact</span> <span class="tag">Model</span></p>
+  <span class="flag"><b>Worth a closer look:</b> whether staff prepared cash flows for the other options.</span>
+</li>
+</ol>
 </section>
 
 <section class="chapter closing" id="ch-caveats">
@@ -5807,7 +5832,7 @@ dash.draw('heatmap', function (el) {
   const rows = AS.ok('cohort');
   const grades = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
   const years = Array.from(new Set(rows.map(function (r) { return +r.year; }))).sort(d3.ascending);
-  const W = el.clientWidth || 600, m = { t: 8, r: 8, b: 28, l: 30 };
+  const W = el.clientWidth || 600, m = { t: 22, r: 8, b: 28, l: 30 };
   const cw = (W - m.l - m.r) / years.length, ch = Math.max(16, Math.min(26, cw * 0.9));
   const H = m.t + m.b + ch * grades.length;
   el.replaceChildren();
@@ -5831,6 +5856,7 @@ dash.draw('heatmap', function (el) {
       .style('fill', function (r) { return op(+r.students) > 0.6 ? 'var(--color-bg)' : 'var(--color-fg-muted)'; })
       .text(function (r) { return r.students; });
   }
+  if (x(2020) !== undefined) { const hx0 = x(2020) - 1, hx1 = x(2021) + x.bandwidth() + 1; svg.append('rect').attr('x', hx0).attr('y', m.t - 2).attr('width', hx1 - hx0).attr('height', H - m.t - m.b + 4).style('fill', 'none').style('stroke', 'var(--ink2)').style('stroke-width', 1.5).style('stroke-dasharray', '3 2'); svg.append('text').attr('x', (hx0 + hx1) / 2).attr('y', m.t - 7).attr('text-anchor', 'middle').style('font-size', '11px').style('font-weight', 600).style('fill', 'var(--ink2)').text('COVID'); }
   const every = W < 500 ? 4 : 2;
   svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')')
     .call(d3.axisBottom(x).tickValues(years.filter(function (yv, i) { return i % every === 0; })).tickFormat(function (v) { return "'" + String(v).slice(2); }).tickSize(0)).call(function (g) { g.select('.domain').remove(); });
@@ -5941,6 +5967,7 @@ dash.draw('births', function (el) {
   const svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('height', H);
   const x = d3.scaleBand().domain(rows.map(function (r) { return +r.k_year; })).range([m.l, W - m.r]).padding(0.25);
   const y = d3.scaleLinear().domain([0, 200]).range([H - m.b, m.t]);
+  if (x(2020) !== undefined) ASe.covidBand(svg, x(2020) - x.step() * x.padding() / 2, x(2021) + x.bandwidth() + x.step() * x.padding() / 2, m.t, H - m.b, 'COVID');
   svg.append('g').attr('class', 'grid').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r))).call(function (g) { g.select('.domain').remove(); });
   svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).tickFormat(function (v) { return W < 480 ? "'" + String(v).slice(2) : v; }));
   if (x(2019) !== undefined) {
@@ -5968,6 +5995,7 @@ dash.draw('fan', function (el) {
   const k5 = ['K', '1', '2', '3', '4', '5'];
   const actual = d3.rollups(cohort.filter(function (r) { return r.kind === 'actual' && +r.year >= 2014 && (meas === 'total' || k5.indexOf(r.grade) >= 0); }), function (v) { return d3.sum(v, function (r) { return +r.students; }); }, function (r) { return +r.year; })
     .map(function (a) { return { year: a[0], v: a[1] }; }).sort(function (a, b) { return a.year - b.year; });
+  { const f26 = fan.find(function (r) { return +r.year === 2026; }); if (f26 && f26['district_' + meas] != null && !actual.some(function (a) { return a.year === 2026; })) actual.push({ year: 2026, v: +f26['district_' + meas] }); }
   const W = el.clientWidth || 600, H = 300, m = { t: 14, r: 14, b: 30, l: 50 };
   el.replaceChildren();
   const svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('height', H);
@@ -5983,6 +6011,7 @@ dash.draw('fan', function (el) {
     svg.append('path').datum(data).attr('d', d3.line().x(fx).y(fy)).style('fill', 'none').style('stroke', color).style('stroke-width', width).style('stroke-dasharray', dash || null).style('stroke-opacity', op || 1);
   }
   const yr = function (r) { return x(+r.year); };
+  ASe.covidBand(svg, x(2019.5), x(2021.5), m.t, H - m.b);
   ['flo_low_', 'flo_high_'].forEach(function (p) { line(fan.filter(function (r) { return r[p + meas] !== null && r[p + meas] !== undefined; }), yr, function (r) { return y(+r[p + meas]); }, AS.color(2), 1.5, null, 0.45); });
   line(fan.filter(function (r) { return r['flo_middle_' + meas] !== null && r['flo_middle_' + meas] !== undefined; }), yr, function (r) { return y(+r['flo_middle_' + meas]); }, AS.color(2), 2, '5 4');
   line(fan.filter(function (r) { return r['district_' + meas] !== null && r['district_' + meas] !== undefined; }), yr, function (r) { return y(+r['district_' + meas]); }, AS.color(1), 2.5);
@@ -6035,6 +6064,7 @@ dash.draw('nw', function (el) {
   const svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('height', H);
   const x = d3.scaleLinear().domain(d3.extent(rows, function (r) { return +r.year; })).range([m.l, W - m.r]);
   const y = d3.scaleLinear().domain([0, 1100]).range([H - m.b, m.t]);
+  ASe.covidBand(svg, x(2019.5), x(2021.5), m.t, H - m.b);
   svg.append('g').attr('class', 'grid').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(d3.format(','))).call(function (g) { g.select('.domain').remove(); });
   svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).ticks(W < 480 ? 4 : 8).tickFormat(function (v) { return "'" + String(v).slice(2); }));
   const tip = AS.tip(el);
@@ -6168,7 +6198,8 @@ dash.draw('twosteps', function (el) {
   const x0 = d3.scaleBand().domain(rows.map(function (r) { return +r.to_fall; })).range([m.l, W - m.r]).padding(0.22);
   const x1 = d3.scaleBand().domain(['eighth_to_ninth', 'tenth_to_eleventh']).range([0, x0.bandwidth()]).padding(0.08);
   const y = d3.scaleLinear().domain([-40, 60]).range([H - m.b, m.t]);
-  rows.forEach(function (r) { if (+r.to_fall === 2020 || +r.to_fall === 2021) svg.append('rect').attr('x', x0(+r.to_fall) - x0.step() * x0.padding() / 2).attr('width', x0.step()).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'var(--color-panel)'); });
+  rows.forEach(function (r) { if (+r.to_fall === 2020) svg.append('text').attr('x', x0(2020) + x0.step() * (1 - x0.padding() / 2)).attr('y', m.t + 12).attr('text-anchor', 'middle').style('font-size', '11px').style('font-weight', 600).style('fill', 'var(--ink2)').text('COVID');
+  if (+r.to_fall === 2020 || +r.to_fall === 2021) svg.append('rect').attr('x', x0(+r.to_fall) - x0.step() * x0.padding() / 2).attr('width', x0.step()).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'var(--color-panel)'); });
   svg.append('g').attr('class', 'grid').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v); })).call(function (g) { g.select('.domain').remove(); });
   svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x0).tickFormat(function (v) { return W < 520 ? "'" + String(v).slice(2) : v; }).tickSize(0)).call(function (g) { g.select('.domain').remove(); });
   svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 1.5);
@@ -6571,6 +6602,12 @@ dash.draw('schoolslope', function (el) {
 <script>
 // charts_e.js: charts added for the board version (Dec 10 2026)
 window.ASe = window.ASe || {};
+// COVID years band, drawn behind a chart's marks
+ASe.covidBand = function (svg, x0, x1, top, bottom, label) {
+  const g = svg.insert('g', ':first-child').attr('class', 'covid');
+  g.append('rect').attr('x', x0).attr('width', Math.max(0, x1 - x0)).attr('y', top).attr('height', bottom - top).style('fill', '#ece7dc');
+  g.append('text').attr('x', (x0 + x1) / 2).attr('y', top + 12).attr('text-anchor', 'middle').style('font-size', '11px').style('font-weight', 600).style('fill', 'var(--ink2)').text(label || 'COVID');
+};
 ASe.money = function (v) { const n = +v; return (n < 0 ? '−$' : '$') + d3.format('.1f')(Math.abs(n) / 1e6) + 'M'; };
 
 // District comparison: share bars, asterisks on flagged rows, total students right-aligned
@@ -6608,13 +6645,14 @@ dash.draw('altshare2', function (el) {
 dash.draw('admfund', function (el) {
   const rows = AS.ok('adm');
   if (!rows) { AS.empty(el, 'This chart could not load its data.'); return; }
-  const W = el.clientWidth || 600, m = { t: 22, r: 8, b: 30, l: 8 }, H = 260;
+  const W = el.clientWidth || 600, m = { t: 34, r: 8, b: 30, l: 8 }, H = 272;
   el.replaceChildren();
   const svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('height', H);
   const x = d3.scaleBand().domain(rows.map(function (r) { return r.school_year; })).range([m.l, W - m.r]).padding(0.22);
   const y = d3.scaleLinear().domain([0, 36e6]).range([H - m.b, m.t]);
   const tip = AS.tip(el);
-  svg.selectAll('rect').data(rows).join('rect').attr('x', function (r) { return x(r.school_year); }).attr('width', x.bandwidth())
+  ASe.covidBand(svg, x('2020-21') - x.step() * x.padding() / 2, x('2021-22') + x.bandwidth() + x.step() * x.padding() / 2, m.t - 16, H - m.b);
+  svg.selectAll('rect.b').data(rows).join('rect').attr('class', 'b').attr('x', function (r) { return x(r.school_year); }).attr('width', x.bandwidth())
     .attr('y', function (r) { return y(r.funding); }).attr('height', function (r) { return y(0) - y(r.funding); })
     .style('fill', function (r) { return r.school_year === '2021-22' ? 'var(--red)' : AS.color(0); })
     .on('pointermove', function (ev, r) { tip.show(ev, [r.school_year, ASe.money(r.funding), d3.format(',.2f')(r.admw) + ' weighted students × $' + d3.format(',')(r.rate)]); }).on('pointerleave', tip.hide);
@@ -6717,13 +6755,16 @@ dash.draw('savingsbars', function (el) {
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const links = Array.from(document.querySelectorAll('.rail a'));
+  const railSc = document.querySelector('.rail .scroll');
+  const railFade = function () { if (!railSc) return; railSc.classList.toggle('fl', railSc.scrollLeft > 4); railSc.classList.toggle('fr', railSc.scrollLeft + railSc.clientWidth < railSc.scrollWidth - 4); };
+  if (railSc) { railSc.addEventListener('scroll', railFade, { passive: true }); addEventListener('resize', railFade); railFade(); }
   const spy = new IntersectionObserver(function (ents) {
     ents.forEach(function (en) {
       if (!en.isIntersecting) return;
       links.forEach(function (a) {
         const on = a.getAttribute('data-ch') === en.target.id;
         a.classList.toggle('on', on);
-        if (on && a.scrollIntoView && innerWidth >= 900) a.parentNode.scrollTo({ left: a.offsetLeft - 40, behavior: 'smooth' });
+        if (on && a.scrollIntoView && innerWidth >= 900) { const sc = a.parentNode; sc.scrollTo({ left: Math.max(0, a.offsetLeft - sc.firstElementChild.offsetLeft - (sc.clientWidth - a.offsetWidth) / 2), behavior: 'smooth' }); }
       });
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
