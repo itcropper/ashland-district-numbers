@@ -7040,5 +7040,32 @@ dash.draw('sharepath', function (el) {
   });
 }
 </script>
+<script>
+(function () {
+  if (typeof gtag !== 'function') return;
+  var marks = [10, 25, 50, 75, 100], hit = {};
+  function depth() { var h = document.documentElement, max = h.scrollHeight - window.innerHeight; return max > 0 ? (window.scrollY / max) * 100 : 100; }
+  function onScroll() {
+    var d = depth();
+    marks.forEach(function (m) { if (!hit[m] && d >= m - 0.5) { hit[m] = 1; gtag('event', 'scroll_depth', { percent_scrolled: m }); } });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  var heads = Array.prototype.slice.call(document.querySelectorAll('section.chapter h2, section.appendix h2'));
+  var seen = {}, order = 0;
+  function onSections() {
+    var line = window.innerHeight * 0.6;
+    heads.forEach(function (h) {
+      var sec = h.closest('section'); if (!sec || seen[sec.id]) return;
+      if (h.getBoundingClientRect().top > line) return;
+      seen[sec.id] = 1; order += 1;
+      var link = document.querySelector('.rail a[data-ch="' + sec.id + '"]');
+      var name = link ? link.textContent.replace(/\s+/g, ' ').trim() : (sec.id || 'intro');
+      gtag('event', 'section_view', { section_name: name, section_order: order });
+    });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; setTimeout(function () { ticking = false; onSections(); }, 250); } }, { passive: true });
+})();
+</script>
 </body>
 </html>
