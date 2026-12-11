@@ -217,7 +217,6 @@ details.nums summary:hover,summary:focus-visible{color:var(--ink);border-color:v
 <header class="ch-head"><span class="ch-n">1</span><h2 id="projection">The enrollment projection, redone with Ashland's grade-to-grade rates</h2></header>
 <p class="srcline">Sources: Oregon Department of Education fall membership reports, 2014-2025. Enrollment projections 2026-31 (district records release).</p>
 <p>Start with a kindergarten class of 133, the projection's assumption, and apply Ashland's average change at each grade step from fall 2014 to fall 2025. Elementary and middle school classes grow a little each year. Ninth grade gets a large inflow, though it has been shrinking. High school classes shrink after that. <span class="tag">Fact</span> <span class="tag">Model</span></p>
-<div class="legend"><span><i class="sw" style="background-color:var(--cds-chart-muted)"></i>Class size</span><span><i class="sw" data-color="0"></i>Students gained at that step</span><span><i class="sw" style="background-color:var(--cds-chart-status-critical)"></i>Students lost at that step</span><span><i class="sw" style="background-color:var(--color-panel)"></i>High school grades (shaded)</span></div>
 <div class="chart tall" data-draw="deltaavg" data-source="deltas_avg" role="img" aria-label="Waterfall: a kindergarten class of 133 carried through 12th grade at the average change per grade step"></div>
 <p class="muted">The axis starts at 100, not 0, so the steps are visible. A class that starts at 133 ends 12th grade at about 176.</p>
 <h3>The two largest changes, year by year</h3>
@@ -246,7 +245,6 @@ details.nums summary:hover,summary:focus-visible{color:var(--ink);border-color:v
 <header class="ch-head"><span class="ch-n">2</span><h2 id="record">How the projection method has performed</h2></header>
 <p class="srcline">Sources: Portland State University Population Research Center forecast report (2017), which prints district counts for 2006-2013. State enrollment records, 2014-2025. FLO Analytics forecast memo to the superintendent (November 2022).</p>
 <h3>Move-up rates by period</h3>
-<div class="legend" data-draw="ratelegend"></div>
 <div class="chart short" data-draw="rates" data-source="rates" role="img" aria-label="Average move-up rates by school level and period, compared with 1.00"></div>
 <p>Elementary rates were above 1.00 in every period: 1.046 (2006-2013), 1.033 (2014-2018), 1.026 (2019-2025, COVID included) and 1.057 (2021-2025). The district's projection uses 1.00. <span class="tag">Model</span></p>
 <h3>Testing the 100% method on past years</h3>
@@ -255,7 +253,6 @@ details.nums summary:hover,summary:focus-visible{color:var(--ink);border-color:v
 <div class="chart" data-draw="backtest" data-source="backtest" role="img" aria-label="Average forecast error by years ahead, district method versus cohort survival, tested on 2006 to 2016"></div>
 <p>Tested on 2006-2016, the 100% method came in too low every time: 3.7% after one year and 20.4% after five. Cohort survival missed by 5.6% after five years. Across the COVID years the 100% method did better, because a method that runs low matched a sudden drop. Post-COVID tests are too few to judge. <span class="tag">Model</span></p>
 <h3>FLO's 2022 forecast against what happened</h3>
-<div class="legend"><span><i class="sw" data-color="0" style="border-radius:50%;width:10px"></i>FLO middle</span><span><i class="sw band" data-color="0"></i>FLO low to high</span><span><i class="sw" data-color="1" style="border-radius:50%;width:10px"></i>District method</span><span><i class="sw line" style="background-color:var(--ink);width:3px;height:12px"></i>Matched actual (0%)</span></div>
 <div class="chart short" data-draw="proerr" data-source="pro" role="img" aria-label="Forecast miss by fall, FLO 2022 and the district method"></div>
 <p>FLO's middle forecast missed actual enrollment by −1.4%, −1.3% and +1.6% in 2023 to 2025. The 100% method, run from the same fall 2022 start, missed by −4.4%, −6.8% and −6.6%. <span class="tag">Fact</span> <span class="tag">Model</span></p>
 <h3>A range of outcomes</h3>
@@ -277,12 +274,10 @@ details.nums summary:hover,summary:focus-visible{color:var(--ink);border-color:v
 </ul>
 <h3>Births and kindergarten</h3>
 <p>Bars: births in ZIP 97520, lined up with the kindergarten class five years later. Dots: actual kindergarten. Before 2020, kindergarten ran well above births, mostly from open-enrollment transfers. Since COVID it has moved back toward about one kindergartner per birth. <span class="tag">Fact</span> through 2026; births after 2021 are FLO's forecast.</p>
-<div class="legend"><span><i class="sw" data-color="0"></i>Births (actual)</span><span><i class="sw band" data-color="0"></i>Births (FLO forecast)</span><span><i class="sw" data-color="1" style="border-radius:50%;width:10px"></i>Kindergarten</span><span><i class="sw dash" style="border-top-color:var(--cds-chart-reference)"></i>Open enrollment ended (fall 2019)</span><span><i class="sw covid"></i>COVID years (fall 2020 and 2021)</span></div>
 <div class="chart" data-draw="births" data-source="births" role="img" aria-label="Births by year and kindergarten enrollment five years later"></div>
 <p>The projection's kindergarten of 133 is in line with births. The gap between the district's projection and the redone one comes from the move-up assumption, not from kindergarten. <span class="tag">Inference</span></p>
 <h3>Enrollment by grade, 2006 to 2030</h3>
 <p>Each cell is one grade in one fall. Darker means more students. A diagonal up and to the right follows one class through school. The large classes of the 2010s are now in high school, and the classes behind them are smaller, so total enrollment keeps falling for a few more years even if nothing else changes. <span class="tag">Fact</span> through 2025-26, then the district's projection.</p>
-<div class="legend"><span><i class="sw" data-color="0"></i>State enrollment records</span><span><i class="sw" data-color="1"></i>District projection</span><span><i class="sw outline"></i>COVID years (fall 2020 and 2021)</span><span><i class="sw dash" style="border-top-color:var(--cds-chart-reference)"></i>Projection starts (fall 2026)</span><span>Darker = more students</span></div>
 <div class="chart tall" data-draw="heatmap" data-source="cohort" role="img" aria-label="Heatmap of students by grade and year, 2006 to 2030"></div>
 <h3>Share of local children enrolled in the district</h3>
 <div class="tablewrap"><table data-source="capture" data-row-key="year">
@@ -296,7 +291,6 @@ details.nums summary:hover,summary:focus-visible{color:var(--ink);border-color:v
 <header class="ch-head"><span class="ch-n">4</span><h2 id="funding">State funding over time</h2></header>
 <p class="srcline">Source: ADM Funding Analysis (district records release).</p>
 <p>The district's funding sheet multiplies weighted enrollment by the per-student amount for each year. Weighted enrollment fell 11.3% in 2021-22, held about level for two years, and has fallen up to 2.5% a year since. The per-student amount rose faster, so funding rose every year after 2021-22. <span class="tag">Fact</span></p>
-<div class="legend"><span><i class="sw" data-color="0"></i>Formula funding</span><span><i class="sw" style="background-color:var(--red)"></i>The one year funding fell</span><span><i class="sw covid"></i>COVID years (2020-21 and 2021-22)</span></div>
 <div class="chart" data-draw="admfund" data-source="adm" role="img" aria-label="State funding by year, weighted enrollment times the per-student amount, 2018-19 to 2026-27"></div>
 <details class="nums"><summary>Show numbers</summary>
 <div class="tablewrap"><table>
@@ -341,13 +335,12 @@ details.nums summary:hover,summary:focus-visible{color:var(--ink);border-color:v
 <p class="muted">The projection doesn't show how 0.49% was calculated. Its assumptions report says only that the share was lowered from .57% to .49% "to adjust for the projected downward trend in enrollment." The "follows the enrollment projection" line holds statewide enrollment flat. Oregon's enrollment is falling too, which would make Ashland's slice larger, not smaller. Cash flow cells B130 and B198; assumptions report, Summary tab, B18.</p>
 
 <h3>Year-end balance, 2023 to 2031</h3>
-<div class="legend"><span><i class="sw" style="background-color:var(--c4)"></i>Audited</span><span><i class="sw" data-color="1"></i>District cash flow (with the plan from 2027-28)</span><span><i class="sw" style="background-color:var(--red)"></i>Below zero</span></div>
 <div class="chart" data-draw="balances" data-source="balances" role="img" aria-label="General Fund ending balance, June 2023 to June 2031"></div>
 <p class="muted">June 2025 includes $2.12 million of loan proceeds. The cash flow carries debt service of about $1.03 million a year on that loan.</p>
-<h3>Reserve with and without the plan</h3>
+<h3>Reserve with and without the TSC Plan</h3>
 <p>These scenarios start from the cash flow's annual totals and change two inputs: Ashland's share of state funding, and whether the plan's salary reductions happen. Everything else is as the district built it, including 6% yearly salary growth and the lower 2027-28 benefits figure from the insurance change. <span class="tag">Model</span></p>
-<div class="legend big-legend"><span><i class="sw thick" data-color="1"></i>Share fixed at 0.49% (district)</span><span><i class="sw thick" style="background-color:var(--c4)"></i>Share follows the district's enrollment projection</span><span><i class="sw thick" data-color="0"></i>Share follows Ashland's 2022-25 rates</span><span><i class="sw dash" style="border-top-color:var(--ink2)"></i>Dashed: without the plan</span><span><i class="sw thick" style="background-color:var(--ink2)"></i>Solid: with the plan</span><span><i class="sw reddash"></i>8% target</span></div>
-<div class="chart tall" data-draw="reserve2" data-source="budget2" role="img" aria-label="Year-end reserve, 2027-28 to 2030-31, with and without the plan, under three state-share paths"></div>
+<div class="legend big-legend"><span><i class="sw thick" data-color="1"></i>Share fixed at 0.49% (district)</span><span><i class="sw thick" style="background-color:var(--c4)"></i>Share follows the district's enrollment projection</span><span><i class="sw thick" data-color="0"></i>Share follows Ashland's 2022-25 rates</span><span><i class="sw dash" style="border-top-color:var(--ink2)"></i>Dashed: without the TSC Plan</span><span><i class="sw thick" style="background-color:var(--ink2)"></i>Solid: with the TSC Plan</span><span><i class="sw reddash"></i>8% target</span></div>
+<div class="chart tall" data-draw="reserve2" data-source="budget2" role="img" aria-label="Year-end reserve, 2027-28 to 2030-31, with and without the TSC Plan, under three state-share paths"></div>
 <details class="nums"><summary>Show numbers</summary>
 <div class="tablewrap"><table>
 <thead><tr><th>State share</th><th>Plan</th><th>2027-28</th><th>2028-29</th><th>2029-30</th><th>2030-31</th></tr></thead>
@@ -379,8 +372,7 @@ details.nums summary:hover,summary:focus-visible{color:var(--ink);border-color:v
   <div class="key"><span class="label">From the plan's staffing changes</span><div class="figs"><div class="fig a"><span class="n">$1.42M</span></div></div><p>About 30% of the total</p></div>
 </div>
 <h3>Where the $4.83 million comes from</h3>
-<div class="legend"><span><i class="sw" style="background-color:var(--ink2)"></i>Total net recurring savings</span><span><i class="sw" style="background-color:var(--cds-chart-muted)"></i>Already identified, not from the plan</span><span><i class="sw" data-color="0"></i>What the plan's staffing changes save</span><span><i class="sw dash" style="border-top-color:var(--cds-chart-reference)"></i>Running total</span></div>
-<div class="chart" data-draw="savingsstack" data-source="savings" role="img" aria-label="Bridge from the $4.82 million total, removing $3.4 million of baseline savings, to $1.42 million from the plan"></div>
+<div class="chart" data-draw="savingsstack" data-source="savings" role="img" aria-label="Bridge from the $4.82 million total, removing $3.4 million of baseline savings, to $1.42 million from the TSC Plan"></div>
 <p class="muted">The Identified Savings tab totals $4,823,308; the executive summary gives $4.834 million, about $11,000 more. The plan's segment is $1,890,308 of position reductions less $467,000 for new positions.</p>
 
 <h3>The $3.4 million already identified</h3>
@@ -418,9 +410,8 @@ details.nums summary:hover,summary:focus-visible{color:var(--ink);border-color:v
 </tbody></table></div>
 <p class="muted">Identified Savings tab, Z4 to Z13 and Z21 to Z24. Amounts are full cost (salary and benefits); a teacher is priced at $150,000. A one-time $100,000 moving allowance brings the first year to $1.32 million net.</p>
 
-<h3>The plan's savings in the five-year cash flow</h3>
-<div class="legend"><span><i class="sw" data-color="0"></i>2027-28 reduction ($1,434,000), grown 6% a year</span><span><i class="sw" data-color="1"></i>Second reduction from 2028-29 ($467,004), not explained in the files</span></div>
-<div class="chart short" data-draw="savyears" data-source="savyears" role="img" aria-label="The plan's salary savings by year in the cash flow, 2027-28 to 2030-31"></div>
+<h3>The TSC Plan's savings in the five-year cash flow</h3>
+<div class="chart short" data-draw="savyears" data-source="savyears" role="img" aria-label="The TSC Plan's salary savings by year in the cash flow, 2027-28 to 2030-31"></div>
 <p>The cash flow grows each year's salaries 6% from the year before, so the plan's savings grow too: about $1.43 million in 2027-28, $1.99 million in 2028-29 and $2.23 million in 2030-31. Without the unexplained 2028-29 reduction (finding 3), they would be $1.52 million in 2028-29 and $1.71 million in 2030-31. <span class="tag">Fact</span> <span class="tag">Model</span></p>
 <p class="muted">The 2027-28 benefits figure is typed in at $12,645,420, $585,283 below 2026-27. The assumptions report attributes that to "a full year of health care savings" and lower PERS rates, which are baseline items, so it is not counted as a plan saving here.</p>
 
@@ -447,7 +438,6 @@ details.nums summary:hover,summary:focus-visible{color:var(--ink);border-color:v
 <p>If the plan took effect with 2026-27 enrollment: Bellview's 242 students, TRAILS' 114, Helman's 103 kindergarten through 2nd graders and Walker's 126 3rd through 5th graders. That's about 585 students. Among K-5 students at those four schools, about 7 in 10 would change buildings. The exact count depends on which grades students are in when the change happens. <span class="tag">Model</span></p>
 <h3>Where elementary students live</h3>
 <p>K-5 students in district schools by the attendance area they live in and the school they attend, 2022-23. An attendance area is the boundary that assigns each home to Bellview, Helman or Walker. The counts are FLO Analytics'. <span class="tag">Fact</span></p>
-<div class="legend"><span>Left: where students live. Right: where they go to school.</span><span><i class="sw" style="background-color:var(--c0)"></i><i class="sw" style="background-color:var(--c1);margin-left:-4px"></i><i class="sw" style="background-color:var(--c2);margin-left:-4px"></i>Band color: attendance area</span><span><i class="sw" style="background-color:var(--ink2)"></i>Darker: attending the neighborhood school</span><span><i class="sw" style="background-color:var(--ink2);opacity:.3"></i>Lighter: attending another school</span></div>
 <div class="chart tall" data-draw="aasankey" data-source="aamatrix" role="img" aria-label="Where K-5 students live and the school they attend, 2022-23"></div>
 <details class="nums"><summary>Show numbers</summary>
 <div class="tablewrap"><table data-source="aamatrix" data-row-key="area">
@@ -470,12 +460,10 @@ details.nums summary:hover,summary:focus-visible{color:var(--ink);border-color:v
 <p class="srcline">Sources: state enrollment records, fall 2014 to 2025; Summary of Expenditures by Location; enrollment projections 2026-31.</p>
 <p>Willow Wind is the district's K-8 alternative program, with a full-time program and a part-time program for registered homeschoolers. Families apply through a lottery. The state closed its institution record, which was listed as a program, in 2010, so its students are counted in the district's row with no school ID, together with part-time and online students. <span class="tag">Fact</span></p>
 <h3>Share of K-8 students in a district row or alternative school, fall 2025</h3>
-<div class="legend"><span><i class="sw" data-color="1"></i>Ashland</span><span><i class="sw" style="background-color:var(--cds-chart-muted)"></i>Other districts</span><span>* Not comparable (see note)</span></div>
 <div class="chart" data-draw="altshare2" data-source="altshare2" role="img" aria-label="Share of K-8 students in a district row or alternative school, by district, with total students"></div>
 <p class="muted">* Not comparable to Ashland. Coquille's count is Winter Lakes, an online school, and Yamhill Carlton's district row has ranged from 0 to 250 students over 12 years. Districts with more than 300 K-8 students. Total students = 2025-26 enrollment, K-12.</p>
 <p>Among the rest, every district is under 5%. Ashland's 15.6% includes Willow Wind's part-time and online students. Counting full-time students only (about 209 in fall 2025), the share is about 13.6%. Counting TRAILS as well, about 22% of Ashland's K-8 students attend one of its two choice programs full time. <span class="tag">Fact</span> <span class="tag">Model</span></p>
 <h3>How much each district's row changes from year to year</h3>
-<div class="legend"><span><i class="sw" data-color="1"></i>Ashland</span><span><i class="sw" style="background-color:var(--cds-chart-muted)"></i>Other districts</span></div>
 <div class="chart short" data-draw="altswing" data-source="altswing" role="img" aria-label="Typical year-to-year swing in each district's row, 2014 to 2025"></div>
 <p>Ashland's row is the steadiest of these districts: a typical swing of 13%, against 27% for Eugene. A count this steady is consistent with a fixed number of seats. <span class="tag">Inference</span></p>
 <h3>Neighborhood schools and Willow Wind over time</h3>
@@ -6847,9 +6835,9 @@ dash.draw('reserve2', function (el) {
         .style('fill', 'none').style('stroke', k[1]).style('stroke-width', p === 'With the plan' ? 2.5 : 2).style('stroke-dasharray', p === 'With the plan' ? null : '6 4');
       svg.selectAll(null).data(pts).join('circle').attr('cx', function (r) { return x(r.fiscal_year); }).attr('cy', function (r) { return y(r.reserve_pct); }).attr('r', 3.5)
         .style('fill', p === 'With the plan' ? k[1] : 'var(--bg)').style('stroke', k[1]).style('stroke-width', 1.5)
-        .on('pointermove', function (ev, r) { tip.show(ev, [k[2] + ', ' + p.toLowerCase(), r.fiscal_year + ': ' + AS.fmt(r.reserve_pct, 'pct1') + ' reserve', 'Ending balance ' + ASe.money(r.ending_balance)]); }).on('pointerleave', tip.hide);
+        .on('pointermove', function (ev, r) { tip.show(ev, [k[2] + ', ' + (p === 'With the plan' ? 'with TSC Plan' : 'without TSC Plan'), r.fiscal_year + ': ' + AS.fmt(r.reserve_pct, 'pct1') + ' reserve', 'Ending balance ' + ASe.money(r.ending_balance)]); }).on('pointerleave', tip.hide);
       const last = pts[pts.length - 1];
-      ends.push({ y: y(last.reserve_pct), label: (narrow ? '' : (p === 'With the plan' ? 'With plan' : 'Without')) , v: AS.fmt(last.reserve_pct, 'pct1'), c: k[1] });
+      ends.push({ y: y(last.reserve_pct), label: (narrow ? '' : (p === 'With the plan' ? 'With TSC Plan' : 'Without TSC Plan')) , v: AS.fmt(last.reserve_pct, 'pct1'), c: k[1] });
     });
   });
   const ys = ASd && ASd.dodge ? ASd.dodge(ends.map(function (e) { return e.y; }), 14, m.t, H - m.b) : ends.map(function (e) { return e.y; });
@@ -6868,7 +6856,7 @@ dash.draw('savingsbars', function (el) {
   const x = d3.scaleLinear().domain([-500000, 2400000]).range([m.l, W - m.r]);
   const y = d3.scaleBand().domain(rows.map(function (r) { return r.part; })).range([m.t, H - m.b]).padding(0.25);
   svg.selectAll('text.l').data(rows).join('text').attr('class', 'l').attr('x', m.l - 10).attr('y', function (r) { return y(r.part) + y.bandwidth() / 2 + 4; }).attr('text-anchor', 'end')
-    .text(function (r) { const S = {'2024-25 staffing reductions': '2024-25 cuts', 'Insurance savings': 'Insurance', 'PERS savings': 'PERS', 'Additional staffing reductions (the plan)': 'Plan cuts', 'Recurring additions (new positions)': 'New positions'}; return narrow ? (S[r.part] || r.part) : r.part; });
+    .text(function (r) { const S = {'2024-25 staffing reductions': '2024-25 cuts', 'Insurance savings': 'Insurance', 'PERS savings': 'PERS', 'Additional staffing reductions (the plan)': 'TSC Plan cuts', 'Recurring additions (new positions)': 'New positions'}; return narrow ? (S[r.part] || r.part) : r.part; });
   svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)');
   svg.selectAll('rect').data(rows).join('rect').attr('y', function (r) { return y(r.part); }).attr('height', y.bandwidth())
     .attr('x', function (r) { return x(Math.min(0, r.amount)); }).attr('width', function (r) { return Math.abs(x(r.amount) - x(0)); })
@@ -6889,7 +6877,7 @@ dash.draw('savingsstack', function (el) {
   const steps = [{ k: 'Total in the savings tab', lo: 0, hi: total, v: total, kind: 'total' }];
   let run = total;
   base.forEach(function (r) { steps.push({ k: short[r.part] || r.part, lo: run - r.amount, hi: run, v: -r.amount, kind: 'base' }); run -= r.amount; });
-  steps.push({ k: 'Left: the plan', lo: 0, hi: plan, v: plan, kind: 'plan' });
+  steps.push({ k: 'Left: TSC Plan', lo: 0, hi: plan, v: plan, kind: 'plan' });
   const W = el.clientWidth || 600, narrow = W < 560, m = { t: 22, r: 8, b: narrow ? 44 : 34, l: 8 }, H = 280;
   el.replaceChildren();
   const svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('height', H);
@@ -6910,7 +6898,7 @@ dash.draw('savingsstack', function (el) {
   });
   const ax = svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).tickSize(0));
   ax.select('.domain').remove();
-  ax.selectAll('text').attr('dy', '1.2em').style('font-weight', function (d) { return d === 'Left: the plan' ? 600 : null; })
+  ax.selectAll('text').attr('dy', '1.2em').style('font-weight', function (d) { return d === 'Left: TSC Plan' ? 600 : null; })
     .call(function (t) { if (narrow) t.each(function (d) { const el2 = d3.select(this), w = d.split(' '); if (w.length > 2) { el2.text(null); el2.append('tspan').attr('x', 0).attr('dy', '1.2em').text(w.slice(0, 2).join(' ')); el2.append('tspan').attr('x', 0).attr('dy', '1.1em').text(w.slice(2).join(' ')); } }); });
 });
 
