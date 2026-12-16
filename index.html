@@ -106,7 +106,7 @@ mark.psu{background:var(--band);color:inherit;padding:.08em .2em;border-radius:3
 <div class="hero">
 <h1>Analyzing Transformation, Enrollment, District, and State Data</h1>
 <p class="lede">In December 2026 the district released, through a public records request, the spreadsheets behind the proposed reorganization: a five-year budget projection, the savings estimate, enrollment projections, a state funding analysis and a cost sheet by school. This page checks the assumptions in those files against state and federal enrollment records and the district's 2022 enrollment study. A 2017 study from Portland State University also comes up in a few places. <mark class="psu">The district no longer uses that study, so where applicable this page uses the district's 2022 data from FLO Analytics instead. The 2017 study is included only to support what the federal counts show and is never relied on alone.</mark> Where an assumption makes a big difference to the result, the page shows how big, and flags it as worth a closer look.</p>
-<p class="byline">Presented by <b>Laura Lui</b> and <b>Ian Cropper</b></p>
+<p class="byline">Presented by <b>Laura Lui</b> and <b>Ian Cropper</b>, Ashland parents</p>
 <p class="byline">Every figure is labeled. Fact means it was copied from a document. Model means it was calculated for this page. The data and code behind every chart are in the appendix at the end.</p>
 </div>
 <div class="keys2">
@@ -173,6 +173,7 @@ dl.defs dt{font-weight:600}dl.defs dd{margin:0;color:var(--ink2)}
 .chart text,.chart .tick text{fill:var(--ink2);font:12.5px var(--sans)}
 .chart .tick line,.chart .domain{stroke:var(--cds-chart-axis)}
 .chart .grid line{stroke:var(--cds-chart-grid)}
+.chart{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y pinch-zoom}
 .tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:7px 10px;font:12.5px/1.45 var(--sans);color:var(--ink);white-space:nowrap;z-index:5}
 .tip div:first-child{font-weight:600}
 .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px 32px;margin:0 auto}
@@ -7231,6 +7232,29 @@ dash.draw('sharepath', function (el) {
   }
   var ticking = false;
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; setTimeout(function () { ticking = false; onSections(); }, 250); } }, { passive: true });
+})();
+</script>
+<script>
+// Touch: press and hold (or slide) on a chart to show the same tooltips a mouse hover shows. The tooltip stays after lifting until the next touch.
+(function () {
+  let last = null;
+  function leave() { if (last) { last.dispatchEvent(new PointerEvent('pointerleave', { bubbles: false })); last = null; } }
+  function show(e, chart) {
+    const t = document.elementFromPoint(e.clientX, e.clientY);
+    const target = t && chart.contains(t) && !t.classList.contains('chart') ? t : null;
+    if (target !== last) leave();
+    last = target;
+    if (last) last.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: e.clientX, clientY: e.clientY, pointerType: 'touch' }));
+  }
+  document.querySelectorAll('.chart').forEach(function (chart) {
+    chart.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    chart.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') show(e, chart); }, true);
+    chart.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch' && e.isTrusted) { e.stopPropagation(); show(e, chart); } }, true);
+    ['pointerleave', 'pointerout'].forEach(function (type) {
+      chart.addEventListener(type, function (e) { if (e.pointerType === 'touch' && e.isTrusted) e.stopPropagation(); }, true);
+    });
+  });
+  document.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch' && !(e.target.closest && e.target.closest('.chart'))) leave(); });
 })();
 </script>
 </body>
