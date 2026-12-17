@@ -72,6 +72,12 @@ a{color:inherit}
 </style>
 <style>
 mark.psu{background:var(--band);color:inherit;padding:.08em .2em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.term{cursor:help;text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:3px;border-radius:2px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.term:focus-visible{outline:2px solid var(--c0);outline-offset:2px}
+.termpop{position:absolute;z-index:40;width:min(330px,calc(100vw - 24px));background:var(--bg);border:1px solid var(--rule);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:13px 16px;font:14px/1.5 var(--sans);color:var(--ink);text-align:left}
+.termpop[hidden]{display:none}
+.termpop b{display:block;font-weight:600;margin-bottom:4px}
+@media print{.termpop{display:none}.term{text-decoration:none}}
 .card mark.psu,.appendix mark.psu{background:#d5e2e9}
 .psunote{background:var(--panel);border-left:3px solid var(--c0);border-radius:0 8px 8px 0;padding:14px 18px;margin:4px auto 26px;font:15.5px/1.5 var(--sans)}
 .psunote b{font-weight:600}.appendix .psunote{margin-left:0;background:var(--bg)}
@@ -105,7 +111,7 @@ mark.psu{background:var(--band);color:inherit;padding:.08em .2em;border-radius:3
 <div class="mast"><span><b>Ashland schools</b> · A review of the enrollment and budget documents</span><span>December 2026</span></div>
 <div class="hero">
 <h1>Analyzing Transformation, Enrollment, District, and State Data</h1>
-<p class="lede">In December 2026 the district released, through a public records request, the spreadsheets behind the proposed reorganization: a five-year budget projection, the savings estimate, enrollment projections, a state funding analysis and a cost sheet by school. This page checks the assumptions in those files against state and federal enrollment records and the district's 2022 enrollment study. A 2017 study from Portland State University also comes up in a few places. <mark class="psu">The district no longer uses that study, so where applicable this page uses the district's 2022 data from FLO Analytics instead. The 2017 study is included only to support what the federal counts show and is never relied on alone.</mark> Where an assumption makes a big difference to the result, the page shows how big, and flags it as worth a closer look.</p>
+<p class="lede">In December 2026 the district released, through a public records request, the spreadsheets behind the proposed reorganization: a five-year budget projection, the savings estimate, enrollment projections, a state funding analysis and a cost sheet by school. This page checks the assumptions in those files against state and federal enrollment records and the district's 2022 enrollment study. A 2017 study from Portland State University also comes up in a few places. <mark class="psu">The district no longer uses that study, so where applicable this page uses the district's 2022 data from <span class="term" tabindex="0" role="button" aria-expanded="false" aria-describedby="pop-flo" data-pop="pop-flo">FLO Analytics</span> instead. The 2017 study is included only to support what the federal counts show and is never relied on alone.</mark> Where an assumption makes a big difference to the result, the page shows how big, and flags it as worth a closer look.</p>
 <p class="byline">Presented by <b>Laura Lui</b> and <b>Ian Cropper</b>, Ashland parents</p>
 <p class="byline">Every figure is labeled. Fact means it was copied from a document. Model means it was calculated for this page. The data and code behind every chart are in the appendix at the end.</p>
 </div>
@@ -113,7 +119,7 @@ mark.psu{background:var(--band);color:inherit;padding:.08em .2em;border-radius:3
   <div class="key">
     <span class="label">Ashland's slice of state school money</span>
     <div class="figs"><div class="fig"><span class="n">0.56%</span><span class="w">This year</span></div><div class="fig d"><span class="n">0.49%</span><span class="w">Assumed from 2027-28</span></div></div>
-    <p>The budget cuts Ashland's slice by 12.5% in one year, a bigger drop than the COVID year, while projecting that enrollment falls only 2.4%. The district's enrollment projection doesn't reach 0.49% until 2030-31. The difference is about $3.5 million in 2027-28. <a href="#share">Why that's aggressive →</a></p>
+    <p>The budget cuts Ashland's projected slice by 12.5% in one year without showing how that number was calculated. It's a bigger drop than the COVID year, while enrollment is projected to fall only 2.4%. The district's enrollment projection doesn't reach 0.49% until 2030-31. The difference is about $3.5 million in 2027-28. <a href="#share">Why that's aggressive →</a></p>
   </div>
   <div class="key">
     <span class="label">Yearly savings</span>
@@ -7259,6 +7265,44 @@ dash.draw('sharepath', function (el) {
     });
   });
   document.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch' && !(e.target.closest && e.target.closest('.chart'))) leave(); });
+})();
+</script>
+<div class="termpop" id="pop-flo" role="tooltip" hidden><b>FLO Analytics</b>A Portland planning firm that specializes in enrollment forecasts and attendance boundaries for school districts. Ashland hired it in fall 2022 to study local demographics and forecast enrollment, and it also assisted the committee reviewing elementary school boundaries.</div>
+<script>
+// Underlined terms: hover, keyboard focus, tap, or press and hold shows a short definition. Tap elsewhere or press Escape to close.
+(function () {
+  document.querySelectorAll('.term[data-pop]').forEach(function (term) {
+    const pop = document.getElementById(term.dataset.pop);
+    let hideTimer = 0, holdTimer = 0, held = false, touched = false;
+    function place() {
+      const lines = term.getClientRects(), r = lines[0], last = lines[lines.length - 1];
+      const vw = document.documentElement.clientWidth, w = pop.offsetWidth, h = pop.offsetHeight;
+      const left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, vw - w - 12));
+      const above = last.bottom + 8 + h > window.innerHeight && r.top - 8 - h > 0;
+      pop.style.left = left + window.scrollX + 'px';
+      pop.style.top = (above ? r.top - 8 - h : last.bottom + 8) + window.scrollY + 'px';
+    }
+    function show() { clearTimeout(hideTimer); pop.hidden = false; term.setAttribute('aria-expanded', 'true'); place(); }
+    function hide() { clearTimeout(hideTimer); pop.hidden = true; term.setAttribute('aria-expanded', 'false'); }
+    function soon() { clearTimeout(hideTimer); hideTimer = setTimeout(hide, 180); }
+    [term, pop].forEach(function (el) {
+      el.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') show(); });
+      el.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') soon(); });
+    });
+    term.addEventListener('pointerdown', function (e) {
+      touched = e.pointerType === 'touch'; held = false;
+      if (touched) { clearTimeout(holdTimer); holdTimer = setTimeout(function () { held = true; show(); }, 350); }
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (type) { term.addEventListener(type, function () { clearTimeout(holdTimer); }); });
+    term.addEventListener('contextmenu', function (e) { if (touched) e.preventDefault(); });
+    term.addEventListener('click', function () { if (touched && !held && !pop.hidden) hide(); else show(); held = false; });
+    term.addEventListener('focus', function () { if (term.matches(':focus-visible') && !touched) show(); });
+    term.addEventListener('blur', function () { soon(); });
+    term.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (pop.hidden) show(); else hide(); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    document.addEventListener('pointerdown', function (e) { if (!pop.hidden && !term.contains(e.target) && !pop.contains(e.target)) hide(); });
+    window.addEventListener('resize', function () { if (!pop.hidden) place(); });
+  });
 })();
 </script>
 </body>
