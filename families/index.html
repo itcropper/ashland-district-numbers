@@ -194,6 +194,9 @@ ol.cal li.r::before{background:var(--red)}
 ol.cal .cd{font-weight:700}
 ol.cal li.r .cd{color:var(--red)}
 @media(max-width:600px){ol.cal li{grid-template-columns:1fr;gap:2px}}
+.pair small{display:block;font:400 12.5px/1.3 var(--sans);color:var(--muted,#666);margin-top:2px}
+.pair.wide3{grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.2em}
+@media(max-width:600px){.pair.wide3{grid-template-columns:minmax(0,10em) minmax(0,1fr) 3em}}
 .stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr))}
 </style>
 </head>
@@ -217,7 +220,7 @@ ol.cal li.r .cd{color:var(--red)}
 </div>
 <div>
 <p class="lh">Ashland's age shape is top-heavy</p>
-<div class="lg"><span><i class="snext" style="background:var(--red)"></i>Ashland</span><span><i class="snext" style="width:3px;background:var(--ink)"></i>Oregon</span><span>Share of residents in each age group</span></div>
+<div class="lg"><span><i class="sw" style="background:var(--red)"></i>Ashland</span><span><i class="sw" style="width:3px;background:var(--ink)"></i>Oregon</span><span>Share of residents in each age group</span></div>
 <svg id="pyr" role="img" aria-label="Bar chart of the share of residents in each five-year age group, Ashland compared with Oregon"></svg>
 <p class="lcap">Ashland's bars are short at the bottom (kids) and longest at ages 70 to 74 and 15 to 24 (college age). The black tick is Oregon as a whole. Source: Census ACS 2020-24.<sup class="c"><a href="#s1">1</a></sup></p>
 </div>
@@ -237,7 +240,7 @@ ol.cal li.r .cd{color:var(--red)}
 <figure class="chart wide">
 <h3>Ashland is older than 25 of 34 comparison towns</h3>
 <p class="cap">Median age of each town. Hover or tap a dot to see which town it is.</p>
-<div class="lg"><span><i class="snext" style="background:var(--red)"></i>Ashland</span><span><i class="snext" style="background:var(--ink)"></i>Other Oregon towns</span><span><i class="snext" style="border:1.5px solid var(--gray)"></i>Similar towns in other states</span></div>
+<div class="lg"><span><i class="sw" style="background:var(--red)"></i>Ashland</span><span><i class="sw" style="background:var(--ink)"></i>Other Oregon towns</span><span><i class="sw" style="border:1.5px solid var(--gray)"></i>Similar towns in other states</span></div>
 <svg id="strip" role="img" aria-label="Dot plot of median age for 35 towns"></svg>
 <p class="srcl">College towns like Corvallis and Davis look young because of students. Ashland has a university too, and still sits near the retirement towns. Small towns have wide margins of error. Source: Census ACS 2020-24.<sup class="c"><a href="#s1">1</a></sup></p>
 </figure>
@@ -273,13 +276,13 @@ ol.cal li.r .cd{color:var(--red)}
 <div><p class="wl">Ashland</p><div class="waf" id="wafA"></div></div>
 <div><p class="wl">Oregon</p><div class="waf" id="wafO"></div></div>
 </div>
-<div class="lg" style="margin-top:12px"><span><i class="snext" style="background:var(--b1)"></i>Under 45</span><span><i class="snext" style="background:var(--b2)"></i>45 to 64</span><span><i class="snext" style="background:var(--b3)"></i>65 and older</span></div>
+<div class="lg" style="margin-top:12px"><span><i class="sw" style="background:var(--b1)"></i>Under 45</span><span><i class="sw" style="background:var(--b2)"></i>45 to 64</span><span><i class="sw" style="background:var(--b3)"></i>65 and older</span></div>
 <p class="srcl">Source: Census ACS 2020-24, table B25007.<sup class="c"><a href="#s1">1</a></sup></p>
 </div>
 <div>
 <h3>Who moves here, by age</h3>
-<p class="cap">Share of each age group that moved in from another county, state or country in the past year</p>
-<div class="lg"><span><i class="snext" style="background:var(--red)"></i>Ashland</span><span><i class="snext" style="background:var(--ink)"></i>Oregon</span></div>
+<p class="cap">Of all the people in each age group living here now, the share who moved in from another county, state or country in the past year. For example, about 1 in 5 Ashland residents aged 35 to 39 arrived in the last year.</p>
+<div class="lg"><span><i class="sw" style="background:var(--red)"></i>Ashland</span><span><i class="sw" style="background:var(--ink)"></i>Oregon</span></div>
 <svg id="dumb" role="img" aria-label="Dumbbell chart of in-mover rates by age group for Ashland and Oregon"></svg>
 <p class="srcl">Small groups, wide margins of error. Treat as a hint. Source: Census ACS 2020-24, table B07001.<sup class="c"><a href="#s1">1</a></sup></p>
 </div>
@@ -313,14 +316,14 @@ ol.cal li.r .cd{color:var(--red)}
 <div>
 <h3>What Ashland residents do for work</h3>
 <p class="cap">Share of working residents by type of job. The black tick is Oregon.</p>
-<div class="pair"><span>Teaching, arts, social work, law, media</span><span class="pb"><i style="width:94.6%" data-tip="Teaching, arts, social work, law, media: 22.7% (Oregon 11.5%)"></i><b style="left:47.9%"></b></span><span>22.7%</span><span>Service (food, cleaning, care, security)</span><span class="pb"><i style="width:75.4%" data-tip="Service (food, cleaning, care, security): 18.1% (Oregon 16.7%)"></i><b style="left:69.6%"></b></span><span>18.1%</span><span>Managers, business, finance</span><span class="pb"><i style="width:74.6%" data-tip="Managers, business, finance: 17.9% (Oregon 17.9%)"></i><b style="left:74.6%"></b></span><span>17.9%</span><span>Sales and office</span><span class="pb"><i style="width:69.2%" data-tip="Sales and office: 16.6% (Oregon 19.3%)"></i><b style="left:80.4%"></b></span><span>16.6%</span><span>Production, transport, warehouse</span><span class="pb"><i style="width:33.3%" data-tip="Production, transport, warehouse: 8.0% (Oregon 11.8%)"></i><b style="left:49.2%"></b></span><span>8.0%</span><span>Doctors, nurses, health technicians</span><span class="pb"><i style="width:32.9%" data-tip="Doctors, nurses, health technicians: 7.9% (Oregon 6.2%)"></i><b style="left:25.8%"></b></span><span>7.9%</span><span>Computers, engineering, science</span><span class="pb"><i style="width:27.9%" data-tip="Computers, engineering, science: 6.7% (Oregon 8.1%)"></i><b style="left:33.8%"></b></span><span>6.7%</span><span>Construction, repair, farming</span><span class="pb"><i style="width:9.2%" data-tip="Construction, repair, farming: 2.2% (Oregon 8.6%)"></i><b style="left:35.8%"></b></span><span>2.2%</span></div>
-<p class="srcl">Source: Census ACS 2020-24, table C24010. Small groups have wide margins of error.<sup class="c"><a href="#s1">1</a></sup></p>
+<div class="pair"><span>Managers, business, finance</span><span class="pb"><i style="width:89.5%" data-tip="Managers, business, finance: 17.9% (Oregon 17.9%)"></i><b style="left:89.5%"></b></span><span>17.9%</span><span>Sales and office</span><span class="pb"><i style="width:83.0%" data-tip="Sales and office: 16.6% (Oregon 19.3%)"></i><b style="left:96.5%"></b></span><span>16.6%</span><span>Teachers and librarians</span><span class="pb"><i style="width:49.0%" data-tip="Teachers and librarians: 9.8% (Oregon 5.7%)"></i><b style="left:28.5%"></b></span><span>9.8%</span><span>Other service (cleaning, personal care, security)</span><span class="pb"><i style="width:48.0%" data-tip="Other service (cleaning, personal care, security): 9.6% (Oregon 11.1%)"></i><b style="left:55.5%"></b></span><span>9.6%</span><span>Restaurant and food service</span><span class="pb"><i style="width:42.5%" data-tip="Restaurant and food service: 8.5% (Oregon 5.5%)"></i><b style="left:27.5%"></b></span><span>8.5%</span><span>Production, transport, warehouse</span><span class="pb"><i style="width:40.0%" data-tip="Production, transport, warehouse: 8.0% (Oregon 11.8%)"></i><b style="left:59.0%"></b></span><span>8.0%</span><span>Doctors, nurses, health technicians</span><span class="pb"><i style="width:39.5%" data-tip="Doctors, nurses, health technicians: 7.9% (Oregon 6.2%)"></i><b style="left:31.0%"></b></span><span>7.9%</span><span>Artists, designers, performers, media</span><span class="pb"><i style="width:36.0%" data-tip="Artists, designers, performers, media: 7.2% (Oregon 2.6%)"></i><b style="left:13.0%"></b></span><span>7.2%</span><span>Computers, engineering, science</span><span class="pb"><i style="width:33.5%" data-tip="Computers, engineering, science: 6.7% (Oregon 8.1%)"></i><b style="left:40.5%"></b></span><span>6.7%</span><span>Social workers and counselors</span><span class="pb"><i style="width:22.5%" data-tip="Social workers and counselors: 4.5% (Oregon 2.1%)"></i><b style="left:10.5%"></b></span><span>4.5%</span><span>Construction, repair, farming</span><span class="pb"><i style="width:11.0%" data-tip="Construction, repair, farming: 2.2% (Oregon 8.6%)"></i><b style="left:43.0%"></b></span><span>2.2%</span><span>Lawyers and legal workers</span><span class="pb"><i style="width:5.5%" data-tip="Lawyers and legal workers: 1.1% (Oregon 1.0%)"></i><b style="left:5.0%"></b></span><span>1.1%</span></div>
+<p class="srcl">Groups follow the Census occupation categories. Small groups have wide margins of error. Source: Census ACS 2020-24, table C24010.<sup class="c"><a href="#s1">1</a></sup></p>
 </div>
 </div>
 <div class="stats" style="margin-top:22px">
 <div class="stat"><div class="n r">21%</div><div class="l">of working residents mostly work from home (Oregon 19%)<sup class="c"><a href="#s1">1</a></sup></div></div>
 <div class="stat"><div class="n">2%</div><div class="l">of working residents are in construction trades (Oregon 9%)<sup class="c"><a href="#s1">1</a></sup></div></div>
-<div class="stat"><div class="n">23%</div><div class="l">work in teaching, arts, social work, law or media (Oregon 12%)<sup class="c"><a href="#s1">1</a></sup></div></div>
+<div class="stat"><div class="n">7%</div><div class="l">of working residents are artists, designers, performers or in media (Oregon 3%)<sup class="c"><a href="#s1">1</a></sup></div></div>
 </div>
 </figure>
 <section>
@@ -330,15 +333,15 @@ ol.cal li.r .cd{color:var(--red)}
 <figure class="chart wide">
 <h3>Expensive towns can still have lots of kids</h3>
 <p class="cap">Median home value against the share of households with children under 18</p>
-<div class="lg"><span><i class="snext" style="background:var(--red)"></i>Ashland</span><span><i class="snext" style="background:var(--ink)"></i>Other Oregon towns</span><span><i class="snext" style="border:1.5px solid var(--gray)"></i>Similar towns in other states</span></div>
+<div class="lg"><span><i class="sw" style="background:var(--red)"></i>Ashland</span><span><i class="sw" style="background:var(--ink)"></i>Other Oregon towns</span><span><i class="sw" style="border:1.5px solid var(--gray)"></i>Similar towns in other states</span></div>
 <svg id="scatter" role="img" aria-label="Scatter plot of median home value against share of households with children"></svg>
 <p class="srcl">Source: Census ACS 2020-24.<sup class="c"><a href="#s1">1</a></sup></p>
 </figure>
 <section>
 <h3 class="sub">Wildfire and smoke</h3>
 <p>A Federal Reserve study found that the most destructive wildfires raise the number of people moving out of an area, with no change in how many move in.<sup class="c"><a href="#s7">7</a></sup> The 2020 Almeda Fire destroyed much of the housing in Talent and Phoenix, Ashland's cheaper neighbors. Smoke matters too. In 2016, 85% of residents said Ashland's air quality was good. In 2024, only 55% did.<sup class="c"><a href="#s50">50</a></sup> For a town that sells itself on the outdoors, that's a real threat.</p>
-<h3 class="sub">Tourism, trails and the mountain bike fight</h3>
-<p>Tourism is one of the few things almost everyone in Ashland has an opinion about. Here is what the numbers say.</p>
+<h3 class="sub">Tourism and trails: what they mean for families</h3>
+<p>This report is about families, not tourism. But tourism touches families in three ways: the jobs parents hold, the price of homes, and the parks and trails kids use. It's also one of the few things almost everyone in Ashland has an opinion about, so here is what the numbers say.</p>
 <p><b>Visitors are back, and they're getting younger.</b> Between April 2025 and April 2026, visitors spent about $91.7 million in Ashland, up 22% from the year before, over 1.3 million visitor days. About 29% of visitors were 25 to 44.<sup class="c"><a href="#s47">47</a></sup> The Oregon Shakespeare Festival is recovering too. Its 2025 ticket sales were up 42% from 2024, but it still has fewer than half the members it had in 2019.<sup class="c"><a href="#s48">48</a></sup> The city's own study says the visitor mix is shifting toward younger, outdoor-focused travelers.<sup class="c"><a href="#s5">5</a></sup> Across Jackson County, travelers spent $730 million in 2024, supporting about 5,630 jobs.<sup class="c"><a href="#s55">55</a></sup> Outdoor recreation trips alone brought in about $345 million of that kind of spending in the county in 2022.<sup class="c"><a href="#s53">53</a></sup></p>
 <p><b>Visitors help pay for things residents use.</b> The city collects about $3 million a year from its 10% hotel tax and about $3 million from its 5% restaurant tax. Most of the hotel tax goes into the general fund, and most of the restaurant tax pays for streets and parks.<sup class="c"><a href="#s49">49</a></sup></p>
 </section>
@@ -363,12 +366,12 @@ ol.cal li.r .cd{color:var(--red)}
 <p class="srcl">Answers could name more than one gap. This was an opt-in online survey, not a random sample. Source: Ashland Parks and Recreation, PROS Plan Youth and Family Focus Group, 2025.<sup class="c"><a href="#s50">50</a></sup></p>
 </figure>
 <section>
-<p><b>What this means for AFAM.</b> The numbers back a simple position that should be easier to agree on than the current fight.</p>
+<p><b>What this means for families, and for AFAM.</b> AFAM doesn't need to pick a side in the tourism or mountain bike debate. Its question is narrower: does this help families come and stay?</p>
 <ul class="facts">
-<li><b>Treat beginner trails as a family asset, not a tourist attraction.</b> The family survey asks for trails close to town, a pump track and lessons, which is what the Dormouse loop is designed to be.</li>
-<li><b>Keep bikes in proportion.</b> Bike trails are one family request out of six. Youth programs, fields and a year-round pool came up more often.</li>
-<li><b>Ask for real counts before arguing about who "controls" the trails.</b> I couldn't find a public count of how many trail users are locals vs. visitors, or bikers vs. hikers. AFAM could ask the Forest Service, Parks and Travel Ashland for trail counter data. Without it, both sides are guessing.</li>
-<li><b>Point some tourism money at families.</b> Hotel and restaurant taxes already pay for parks. The parks share of the restaurant tax is for building and fixing things. Pushing it toward family facilities like fields, a pool or a pump track is a choice for the council and the elected Parks Commission, not a ballot measure. The catch: the restaurant tax itself expires in 2030, and renewing it will take a public vote.<sup class="c"><a href="#s49">49</a></sup></li>
+<li><b>Tourism alone won't keep families here.</b> Tourism jobs are a big share of local work, but many pay too little to support a family in Ashland. More visitors without more homes can push prices up further.<sup class="c"><a href="#s46">46</a></sup><sup class="c"><a href="#s54">54</a></sup></li>
+<li><b>Judge trail projects by what kids get.</b> Families asked Parks for beginner trails close to town, a pump track and lessons.<sup class="c"><a href="#s50">50</a></sup> AFAM can back projects like that because they serve Ashland kids, whoever else rides them.</li>
+<li><b>Bikes are one family need among many.</b> More families asked for youth programs, sports fields and a year-round pool than for bike trails.<sup class="c"><a href="#s50">50</a></sup> Those should carry at least as much weight in AFAM's parks asks.</li>
+<li><b>Point visitor tax money at family facilities.</b> The parks share of the restaurant tax pays for building and fixing things. Steering it toward fields, a pool or a pump track is up to the council and the elected Parks Commission, with no ballot measure needed. The catch: the restaurant tax itself expires in 2030, and renewing it will take a public vote.<sup class="c"><a href="#s49">49</a></sup></li>
 </ul>
 </section>
 
@@ -523,6 +526,29 @@ ol.cal li.r .cd{color:var(--red)}
 <p>None of these are housing problems, and none of them need a public vote. A youth outdoor program, a pump track, beginner trails and an indoor backup for smoky days are all things AFAM, Parks and local clubs can push for.</p>
 </section>
 
+<section>
+<h3 class="sub">Where do families go instead?</h3>
+<p>No dataset follows a family that wanted Ashland and picked somewhere else. But two kinds of data show where people who are tied to Ashland end up living. Put together, they point the same way: mostly down the valley, not to Bend.</p>
+<p><b>Where Ashland's workers live.</b> Census job records show where people who work in Ashland live. Among workers aged 30 to 54, prime parenting years, about a third live in Ashland. Of the rest who live elsewhere in Oregon, about one in three live in Medford and about one in four live in rural Jackson County. Talent, Central Point and Phoenix come next.<sup class="c"><a href="#s46">46</a></sup> Those towns are cheaper, and except for Talent and Phoenix, which lost many homes in the 2020 fire, about twice as many of their households have kids.<sup class="c"><a href="#s83">83</a></sup></p>
+</section>
+<figure class="chart">
+<h3>Where Ashland workers aged 30 to 54 live, if not in Ashland</h3>
+<p class="cap">Share of in-commuters aged 30 to 54 who live elsewhere in Oregon, 2023. Ashland: typical home $584K, 15% of households have kids.</p>
+<div class="pair wide3"><span>Medford<small>Typical home $417K · 31% of households have kids</small></span><span class="pb"><i style="width:93.1%" data-tip="Medford: 32.6% of in-commuters aged 30 to 54"></i></span><span>32.6%</span><span>Rural Jackson County<small>Outside any city</small></span><span class="pb"><i style="width:75.1%" data-tip="Rural Jackson County: 26.3% of in-commuters aged 30 to 54"></i></span><span>26.3%</span><span>Talent<small>Typical home $405K · 20% have kids</small></span><span class="pb"><i style="width:24.3%" data-tip="Talent: 8.5% of in-commuters aged 30 to 54"></i></span><span>8.5%</span><span>Central Point<small>Typical home $389K · 32% have kids</small></span><span class="pb"><i style="width:14.6%" data-tip="Central Point: 5.1% of in-commuters aged 30 to 54"></i></span><span>5.1%</span><span>Phoenix<small>Typical home $415K · 18% have kids</small></span><span class="pb"><i style="width:8.9%" data-tip="Phoenix: 3.1% of in-commuters aged 30 to 54"></i></span><span>3.1%</span><span>Eagle Point and White City<small>Eagle Point: typical home $409K · 32% have kids</small></span><span class="pb"><i style="width:12.0%" data-tip="Eagle Point and White City: 4.2% of in-commuters aged 30 to 54"></i></span><span>4.2%</span><span>Everywhere else in Oregon<small>Includes about 2% in Portland, likely remote workers</small></span><span class="pb"><i style="width:57.7%" data-tip="Everywhere else in Oregon: 20.2% of in-commuters aged 30 to 54"></i></span><span>20.2%</span></div>
+<p class="srcl">Counts only jobs and homes in Oregon, so commuters from California aren't included. Home values and kids share: ACS 2020-24, with wide margins for small towns. Sources: Census LODES 2023; Census ACS.<sup class="c"><a href="#s46">46</a></sup><sup class="c"><a href="#s83">83</a></sup></p>
+</figure>
+<section>
+<p><b>Where people go when they leave the county.</b> Census migration data shows where people who left Jackson County moved. From 2016 to 2020, the biggest destinations were Josephine County (Grants Pass) and Lane County (Eugene). Deschutes County, home to Bend, was fifth, at about 480 people a year.<sup class="c"><a href="#s84">84</a></sup> That's all ages, not just families, and the margins are wide. But it doesn't support the idea that Bend is where Rogue Valley families go. Bend is also pricier than Ashland, so it isn't an escape from high prices.</p>
+</section>
+<figure class="chart">
+<h3>Where people who left Jackson County moved</h3>
+<p class="cap">Average people per year, 2016 to 2020, top six destinations</p>
+<div class="hbar"><span>Josephine County (Grants Pass)</span><span><i style="width:100.0%;" data-tip="Josephine County (Grants Pass): about 1,199 people a year"></i></span><span>1,199</span><span>Lane County (Eugene)</span><span><i style="width:83.2%;" data-tip="Lane County (Eugene): about 997 people a year"></i></span><span>997</span><span>Los Angeles County</span><span><i style="width:60.1%;" data-tip="Los Angeles County: about 720 people a year"></i></span><span>720</span><span>Multnomah County (Portland)</span><span><i style="width:45.5%;" data-tip="Multnomah County (Portland): about 545 people a year"></i></span><span>545</span><span>Deschutes County (Bend)</span><span><i style="width:40.1%;background:var(--red)" data-tip="Deschutes County (Bend): about 481 people a year"></i></span><span>481</span><span>Washington County (Hillsboro, Beaverton)</span><span><i style="width:35.4%;" data-tip="Washington County (Hillsboro, Beaverton): about 424 people a year"></i></span><span>424</span></div>
+<p class="srcl">All ages. Margins of error are large (Deschutes: plus or minus about 290). Source: Census Bureau, County-to-County Migration Flows, ACS 2016-2020.<sup class="c"><a href="#s84">84</a></sup></p>
+</figure>
+<section>
+<p><b>What this means.</b> The families Ashland loses mostly don't leave the region. They live 10 to 20 minutes away in Medford, Talent or the county, often still working in Ashland. That's good news for AFAM. These families already know Ashland, many already work here, and their kids could be in Ashland schools. They're the first people to reach with any new family-sized homes, and to survey about what would bring them in.</p>
+</section>
 <section class="crux">
 <p class="ck">The diagnosis, in one paragraph</p>
 <p>Ashland's appeal is real and families are trying to come. What stops them is that there are almost no open doors: few homes turn over, the city builds far fewer than the state says it needs, the rules favor homes too small or too costly for families, infant care is scarce, and the money to fix any of it mostly has to be won at the ballot box. The schools are where the damage shows first.</p>
@@ -881,6 +907,8 @@ ol.cal li.r .cd{color:var(--red)}
 <li id="s80"><span class="sn">80</span><span>Ashland Municipal Code 2.04.090, appointments to advisory boards and commissions. <a href="https://ashland.municipal.codes/AMC/2.04.090">Link</a>.</span></li>
 <li id="s81"><span class="sn">81</span><span>City of Ashland, Elections. <a href="https://ashlandoregon.gov/540/Elections">Link</a>.</span></li>
 <li id="s82"><span class="sn">82</span><span>City of Ashland, Affordable Childcare Ad Hoc Committee. <a href="https://ashlandoregon.gov/932/Ad-Hoc---Affordable-Childcare-Ad-Hoc-Com">Link</a>.</span></li>
+<li id="s83"><span class="sn">83</span><span>U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates, tables B11005, B25077 and B01002 for Medford, Talent, Phoenix, Central Point, Eagle Point, Bend and Grants Pass. Accessed through <a href="https://censusreporter.org/">Census Reporter</a>.</span></li>
+<li id="s84"><span class="sn">84</span><span>U.S. Census Bureau, County-to-County Migration Flows: 2016-2020 ACS. <a href="https://www.census.gov/data/tables/2020/demo/geographic-mobility/county-to-county-migration-2016-2020.html">Link</a>.</span></li>
 </ol>
 </div></section>
 <div id="tip" role="tooltip"></div>
