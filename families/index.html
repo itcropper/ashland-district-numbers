@@ -174,9 +174,9 @@ ul.facts{padding-left:20px;margin:0 0 1.1em}ul.facts li{margin-bottom:.6em}
 </div>
 <div>
 <p class="lh">Ashland's age shape is top-heavy</p>
-<div class="lg"><span><i class="sw" style="background:var(--red)"></i>Ashland</span><span><i class="sw" style="border:1.5px solid var(--ink)"></i>Oregon</span><span>Share of residents, men left, women right</span></div>
-<svg id="pyr" role="img" aria-label="Population pyramid comparing Ashland and Oregon by five-year age group"></svg>
-<p class="lcap">Ashland's bars are thin at the bottom (kids) and widest at ages 70 to 74 and 18 to 24. The outline is Oregon as a whole. Source: Census ACS 2020-24.<sup class="c"><a href="#s1">1</a></sup></p>
+<div class="lg"><span><i class="sw" style="background:var(--red)"></i>Ashland</span><span><i class="sw" style="width:3px;background:var(--ink)"></i>Oregon</span><span>Share of residents in each age group</span></div>
+<svg id="pyr" role="img" aria-label="Bar chart of the share of residents in each five-year age group, Ashland compared with Oregon"></svg>
+<p class="lcap">Ashland's bars are short at the bottom (kids) and longest at ages 70 to 74 and 15 to 24 (college age). The black tick is Oregon as a whole. Source: Census ACS 2020-24.<sup class="c"><a href="#s1">1</a></sup></p>
 </div>
 
 </div>
@@ -622,20 +622,17 @@ document.addEventListener('pointerleave',()=>tip.style.opacity=0);
 
 /* Population pyramid */
 function drawPyr(){
-  const svg=$('pyr'),w=W(svg),rows=PYR.ash.length,rh=17,top=6,h=top+rows*rh+24,mid=w/2,gap=30,max=6;
-  const sx=v=>(v/max)*(mid-gap-4);
+  const svg=$('pyr'),w=W(svg),rows=PYR.ash.length,rh=19,top=6,lab=58,right=40,h=top+rows*rh+24,max=10;
+  const sx=v=>(v/max)*(w-lab-right);
   let o='';
+  [0,2,4,6,8,10].forEach(v=>{o+=`<line x1="${lab+sx(v)}" x2="${lab+sx(v)}" y1="${top}" y2="${top+rows*rh}" style="stroke:var(--line)"/><text x="${lab+sx(v)}" y="${h-6}" text-anchor="middle" font-size="11" style="fill:var(--mut)">${v}%</text>`});
   PYR.ash.slice().reverse().forEach((r,i)=>{
-    const y=top+i*rh,orr=PYR.or[rows-1-i];
-    o+=`<rect x="${mid-gap-sx(r[1])}" y="${y+2}" width="${sx(r[1])}" height="${rh-4}" rx="3" style="fill:var(--red)" data-tip="Ashland men ${esc(r[0])}: ${r[1]}% (Oregon ${orr[1]}%)"/>`;
-    o+=`<rect x="${mid+gap}" y="${y+2}" width="${sx(r[2])}" height="${rh-4}" rx="3" style="fill:var(--red)" data-tip="Ashland women ${esc(r[0])}: ${r[2]}% (Oregon ${orr[2]}%)"/>`;
-    o+=`<rect x="${mid-gap-sx(orr[1])}" y="${y+2}" width="${sx(orr[1])}" height="${rh-4}" rx="3" style="fill:none;stroke:var(--ink);stroke-width:1.2;pointer-events:none"/>`;
-    o+=`<rect x="${mid+gap}" y="${y+2}" width="${sx(orr[2])}" height="${rh-4}" rx="3" style="fill:none;stroke:var(--ink);stroke-width:1.2;pointer-events:none"/>`;
-    o+=`<text x="${mid}" y="${y+rh/2+4}" text-anchor="middle" font-size="11" style="fill:var(--mut)">${esc(r[0])}</text>`;
-  });
-  [0,2,4,6].forEach(v=>{
-    o+=`<text x="${mid-gap-sx(v)}" y="${h-6}" text-anchor="middle" font-size="11" style="fill:var(--mut)">${v}%</text>`;
-    if(v)o+=`<text x="${mid+gap+sx(v)}" y="${h-6}" text-anchor="middle" font-size="11" style="fill:var(--mut)">${v}%</text>`;
+    const y=top+i*rh,orr=PYR.or[rows-1-i],a=+(r[1]+r[2]).toFixed(1),b=+(orr[1]+orr[2]).toFixed(1);
+    o+=`<text x="${lab-8}" y="${y+rh/2+4}" text-anchor="end" font-size="11.5" style="fill:var(--mut)">${esc(r[0])}</text>`;
+    o+=`<rect x="${lab}" y="${y+3}" width="${sx(a)}" height="${rh-6}" rx="3" style="fill:var(--red)"/>`;
+    o+=`<line x1="${lab+sx(b)}" x2="${lab+sx(b)}" y1="${y+1}" y2="${y+rh-1}" style="stroke:var(--ink);stroke-width:2.5"/>`;
+    o+=`<text x="${lab+Math.max(sx(a),sx(b))+6}" y="${y+rh/2+4}" font-size="11" style="fill:var(--mut)">${a}%</text>`;
+    o+=`<rect x="0" y="${y}" width="${w}" height="${rh}" style="fill:transparent" data-tip="Ages ${esc(r[0])}: Ashland ${a}%, Oregon ${b}%"/>`;
   });
   svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';svg.innerHTML=o;
 }
