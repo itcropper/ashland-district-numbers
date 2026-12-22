@@ -151,6 +151,49 @@ ul.facts{padding-left:20px;margin:0 0 1.1em}ul.facts li{margin-bottom:.6em}
 .gt .gs{font:400 15px/1.45 var(--sans);margin:0}
 .gt:not(:last-child)::after{content:"\2192";position:absolute;right:-9px;top:10px;background:var(--bg);font:700 18px/1 var(--sans);color:var(--mut)}
 @media(max-width:640px){.gates{grid-template-columns:minmax(0,1fr)}.gt{border-left:0;border-top:1px solid var(--rule);padding:12px 0}.gt:first-child{border-top:0}.gt:not(:last-child)::after{content:"\2193";right:auto;left:auto;top:auto;bottom:-10px;left:50%}}
+.pair{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.2em;gap:0 12px;align-items:center;font:500 14.5px/1.25 var(--sans)}
+.pair>span{padding:7px 0;border-bottom:1px solid var(--faint)}
+.pair>span:nth-child(3n){text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.pb{position:relative;display:block;height:100%;min-height:30px}
+.pb i{position:absolute;left:0;top:50%;transform:translateY(-50%);height:16px;background:var(--red);border-radius:0 3px 3px 0}
+.pb b{position:absolute;top:15%;bottom:15%;width:2.5px;background:var(--ink);margin-left:-1px}
+.mx{display:grid;grid-template-columns:minmax(0,13em) repeat(var(--n),minmax(18px,1fr)) 3.4em;align-items:center;font:500 14px/1.2 var(--sans);margin-top:6px}
+.mx>span{padding:7px 0;border-bottom:1px solid var(--faint);text-align:center}
+.mx>.ml{text-align:left;padding-right:8px;font-weight:600}
+.mx>.mh{font-weight:700;font-size:12.5px;color:var(--muted,#555);border-bottom:1px solid var(--ink)}
+.mx>span:first-child{border-bottom:1px solid var(--ink)}
+.mx>.mc{font-weight:700;font-variant-numeric:tabular-nums}
+.mx i,.mlg i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle}
+.mx i.f,.mlg i.f{background:var(--red)}
+.mx i.o,.mlg i.o{border:2px solid var(--red);box-sizing:border-box}
+.mx i:not(.f):not(.o){width:4px;height:4px;background:var(--faint)}
+.mlg{display:flex;gap:18px;margin:12px 0 4px;font:500 13px var(--sans)}
+.mlg i{margin-right:6px}
+ol.mk{columns:2;column-gap:28px;font:400 13px/1.35 var(--sans);margin:10px 0 0;padding-left:22px}
+ol.mk li{break-inside:avoid;margin-bottom:3px}
+@media(max-width:600px){.mx{grid-template-columns:minmax(0,7.5em) repeat(var(--n),minmax(0,1fr)) 2.6em;font-size:12.5px}.mx i{width:11px;height:11px}ol.mk{columns:1}}
+ol.steps{list-style:none;counter-reset:st;padding:0;margin:18px 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+ol.steps li{counter-increment:st;border-top:3px solid var(--ink);padding-top:10px;font:400 14.5px/1.4 var(--sans)}
+ol.steps li:first-child{border-top-color:var(--red)}
+ol.steps li::before{content:counter(st);display:block;font:700 22px var(--sans);margin-bottom:4px}
+ol.steps li:first-child::before{color:var(--red)}
+.seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:8px}
+.st{border-top:3px solid var(--ink);padding:10px 2px 4px;font:400 14px/1.4 var(--sans)}
+.st.r{border-top-color:var(--red)}
+.st h4{font:700 17px/1.2 var(--sans);margin:2px 0 4px}
+.st p{margin:0 0 6px}
+.st .sk{font:700 11.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#666)}
+.st.r .sk{color:var(--red)}
+.st .ssize{font-weight:600}
+.st .snext{border-top:1px solid var(--faint);padding-top:6px}
+.first{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:10px 0;font-family:var(--sans);font-size:15px}
+ol.cal{list-style:none;padding:0;margin:0;border-left:2px solid var(--faint);margin-left:6px}
+ol.cal li{position:relative;display:grid;grid-template-columns:8.5em 1fr;gap:14px;padding:9px 0 9px 20px;font:400 15px/1.4 var(--sans)}
+ol.cal li::before{content:"";position:absolute;left:-7px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+ol.cal li.r::before{background:var(--red)}
+ol.cal .cd{font-weight:700}
+ol.cal li.r .cd{color:var(--red)}
+@media(max-width:600px){ol.cal li{grid-template-columns:1fr;gap:2px}}
 .stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr))}
 </style>
 </head>
@@ -169,12 +212,12 @@ ul.facts{padding-left:20px;margin:0 0 1.1em}ul.facts li{margin-bottom:.6em}
 <p class="kh"><b>2</b> Guiding policy</p>
 <p><b>Open doors inside the town Ashland already has.</b> Put family-sized homes, child care and stable schools into existing neighborhoods, and win the votes it takes to pay for them. Don't spend on ads or cash bonuses.</p>
 <p class="kh"><b>3</b> Coherent action</p>
-<p>Five moves that hold each other up: change the small-home rules, keep existing homes for local workers, add infant care, steady the schools, and build a family voting bloc. Many steps need no vote: employer child care coalitions, home sharing and retiree volunteers have worked elsewhere.</p>
+<p>Five moves that hold each other up: change the small-home rules, keep existing homes for local workers, add infant care, steady the schools, and put family voices on the city's boards and ballots. Many steps need no vote: employer child care coalitions, home sharing and retiree volunteers have worked elsewhere.</p>
 </div>
 </div>
 <div>
 <p class="lh">Ashland's age shape is top-heavy</p>
-<div class="lg"><span><i class="sw" style="background:var(--red)"></i>Ashland</span><span><i class="sw" style="width:3px;background:var(--ink)"></i>Oregon</span><span>Share of residents in each age group</span></div>
+<div class="lg"><span><i class="snext" style="background:var(--red)"></i>Ashland</span><span><i class="snext" style="width:3px;background:var(--ink)"></i>Oregon</span><span>Share of residents in each age group</span></div>
 <svg id="pyr" role="img" aria-label="Bar chart of the share of residents in each five-year age group, Ashland compared with Oregon"></svg>
 <p class="lcap">Ashland's bars are short at the bottom (kids) and longest at ages 70 to 74 and 15 to 24 (college age). The black tick is Oregon as a whole. Source: Census ACS 2020-24.<sup class="c"><a href="#s1">1</a></sup></p>
 </div>
@@ -194,7 +237,7 @@ ul.facts{padding-left:20px;margin:0 0 1.1em}ul.facts li{margin-bottom:.6em}
 <figure class="chart wide">
 <h3>Ashland is older than 25 of 34 comparison towns</h3>
 <p class="cap">Median age of each town. Hover or tap a dot to see which town it is.</p>
-<div class="lg"><span><i class="sw" style="background:var(--red)"></i>Ashland</span><span><i class="sw" style="background:var(--ink)"></i>Other Oregon towns</span><span><i class="sw" style="border:1.5px solid var(--gray)"></i>Similar towns in other states</span></div>
+<div class="lg"><span><i class="snext" style="background:var(--red)"></i>Ashland</span><span><i class="snext" style="background:var(--ink)"></i>Other Oregon towns</span><span><i class="snext" style="border:1.5px solid var(--gray)"></i>Similar towns in other states</span></div>
 <svg id="strip" role="img" aria-label="Dot plot of median age for 35 towns"></svg>
 <p class="srcl">College towns like Corvallis and Davis look young because of students. Ashland has a university too, and still sits near the retirement towns. Small towns have wide margins of error. Source: Census ACS 2020-24.<sup class="c"><a href="#s1">1</a></sup></p>
 </figure>
@@ -211,9 +254,9 @@ ul.facts{padding-left:20px;margin:0 0 1.1em}ul.facts li{margin-bottom:.6em}
 </div>
 <div>
 <h3>Fewer students, more retirees</h3>
-<p class="cap">Change since 2017 in the number of students and the number of residents 65 and older</p>
+<p class="cap">Change since 2017 in Ashland School District K-12 enrollment and the number of residents 65 and older. SOU college students are not included.</p>
 <svg id="slopes" role="img" aria-label="Line chart: since 2017, Ashland residents 65 and older rose 39 percent while school enrollment fell 17 percent"></svg>
-<p class="srcl">Students: 2017-18 state count vs October 2025 district count, which use slightly different methods.<sup class="c"><a href="#s4">4</a></sup><sup class="c"><a href="#s2">2</a></sup> People 65+: Census ACS 5-year estimates for 2013-17 and 2020-24, each an average over five years.<sup class="c"><a href="#s1">1</a></sup></p>
+<p class="srcl">K-12 students: 2017-18 state count vs October 2025 district count, which use slightly different methods.<sup class="c"><a href="#s4">4</a></sup><sup class="c"><a href="#s2">2</a></sup> People 65+: Census ACS 5-year estimates for 2013-17 and 2020-24, each an average over five years.<sup class="c"><a href="#s1">1</a></sup></p>
 </div>
 </div>
 </figure>
@@ -230,13 +273,13 @@ ul.facts{padding-left:20px;margin:0 0 1.1em}ul.facts li{margin-bottom:.6em}
 <div><p class="wl">Ashland</p><div class="waf" id="wafA"></div></div>
 <div><p class="wl">Oregon</p><div class="waf" id="wafO"></div></div>
 </div>
-<div class="lg" style="margin-top:12px"><span><i class="sw" style="background:var(--b1)"></i>Under 45</span><span><i class="sw" style="background:var(--b2)"></i>45 to 64</span><span><i class="sw" style="background:var(--b3)"></i>65 and older</span></div>
+<div class="lg" style="margin-top:12px"><span><i class="snext" style="background:var(--b1)"></i>Under 45</span><span><i class="snext" style="background:var(--b2)"></i>45 to 64</span><span><i class="snext" style="background:var(--b3)"></i>65 and older</span></div>
 <p class="srcl">Source: Census ACS 2020-24, table B25007.<sup class="c"><a href="#s1">1</a></sup></p>
 </div>
 <div>
 <h3>Who moves here, by age</h3>
 <p class="cap">Share of each age group that moved in from another county, state or country in the past year</p>
-<div class="lg"><span><i class="sw" style="background:var(--red)"></i>Ashland</span><span><i class="sw" style="background:var(--ink)"></i>Oregon</span></div>
+<div class="lg"><span><i class="snext" style="background:var(--red)"></i>Ashland</span><span><i class="snext" style="background:var(--ink)"></i>Oregon</span></div>
 <svg id="dumb" role="img" aria-label="Dumbbell chart of in-mover rates by age group for Ashland and Oregon"></svg>
 <p class="srcl">Small groups, wide margins of error. Treat as a hint. Source: Census ACS 2020-24, table B07001.<sup class="c"><a href="#s1">1</a></sup></p>
 </div>
@@ -255,26 +298,84 @@ ul.facts{padding-left:20px;margin:0 0 1.1em}ul.facts li{margin-bottom:.6em}
 <p class="srcl">Source: City of Ashland Economic Opportunities Analysis 2025, 2022 data.<sup class="c"><a href="#s5">5</a></sup></p>
 </figure>
 <section>
-<p>Teachers, nurses, cooks and shop workers are often exactly the young families Ashland wants. Right now most of them live in Talent, Phoenix or Medford and drive in.</p>
+<h3 class="sub">What the work actually is</h3>
+<p>The jobs located in Ashland are mostly in restaurants, hotels, shops, schools and health care. About one in five pays $1,250 a month or less, which is often part-time or seasonal work.<sup class="c"><a href="#s46">46</a></sup> These are the workers a more family-friendly Ashland would need to house.</p>
+<p>The people commuting in aren't just low-wage workers. Among the workers who drive in from elsewhere in Oregon, 51% earn more than $3,333 a month. Among workers who live in Ashland, it's 42%.<sup class="c"><a href="#s46">46</a></sup> So the gap isn't only about low wages. Many workers with solid paychecks also live somewhere else.</p>
+</section>
+<figure class="chart wide">
+<div class="cols">
+<div>
+<h3>Jobs located in Ashland, by industry</h3>
+<p class="cap">Share of all jobs, 2023</p>
+<div class="pair"><span>Restaurants and hotels</span><span class="pb"><i style="width:74.6%" data-tip="Restaurants and hotels: 19.4%"></i></span><span>19.4%</span><span>Retail</span><span class="pb"><i style="width:60.0%" data-tip="Retail: 15.6%"></i></span><span>15.6%</span><span>Education</span><span class="pb"><i style="width:53.1%" data-tip="Education: 13.8%"></i></span><span>13.8%</span><span>Health care and social help</span><span class="pb"><i style="width:47.7%" data-tip="Health care and social help: 12.4%"></i></span><span>12.4%</span><span>Arts, entertainment and recreation</span><span class="pb"><i style="width:29.6%" data-tip="Arts, entertainment and recreation: 7.7%"></i></span><span>7.7%</span><span>Manufacturing</span><span class="pb"><i style="width:22.7%" data-tip="Manufacturing: 5.9%"></i></span><span>5.9%</span><span>Everything else</span><span class="pb"><i style="background:var(--gray);width:96.9%" data-tip="Everything else: 25.2%"></i></span><span>25.2%</span></div>
+<p class="srcl">Counts wage and salary jobs, including second jobs (9,362 in total), so it's higher than the 6,910 above. Self-employed people aren't included. Source: Census LEHD, LODES 2023.<sup class="c"><a href="#s46">46</a></sup></p>
+</div>
+<div>
+<h3>What Ashland residents do for work</h3>
+<p class="cap">Share of working residents by type of job. The black tick is Oregon.</p>
+<div class="pair"><span>Teaching, arts, social work, law, media</span><span class="pb"><i style="width:94.6%" data-tip="Teaching, arts, social work, law, media: 22.7% (Oregon 11.5%)"></i><b style="left:47.9%"></b></span><span>22.7%</span><span>Service (food, cleaning, care, security)</span><span class="pb"><i style="width:75.4%" data-tip="Service (food, cleaning, care, security): 18.1% (Oregon 16.7%)"></i><b style="left:69.6%"></b></span><span>18.1%</span><span>Managers, business, finance</span><span class="pb"><i style="width:74.6%" data-tip="Managers, business, finance: 17.9% (Oregon 17.9%)"></i><b style="left:74.6%"></b></span><span>17.9%</span><span>Sales and office</span><span class="pb"><i style="width:69.2%" data-tip="Sales and office: 16.6% (Oregon 19.3%)"></i><b style="left:80.4%"></b></span><span>16.6%</span><span>Production, transport, warehouse</span><span class="pb"><i style="width:33.3%" data-tip="Production, transport, warehouse: 8.0% (Oregon 11.8%)"></i><b style="left:49.2%"></b></span><span>8.0%</span><span>Doctors, nurses, health technicians</span><span class="pb"><i style="width:32.9%" data-tip="Doctors, nurses, health technicians: 7.9% (Oregon 6.2%)"></i><b style="left:25.8%"></b></span><span>7.9%</span><span>Computers, engineering, science</span><span class="pb"><i style="width:27.9%" data-tip="Computers, engineering, science: 6.7% (Oregon 8.1%)"></i><b style="left:33.8%"></b></span><span>6.7%</span><span>Construction, repair, farming</span><span class="pb"><i style="width:9.2%" data-tip="Construction, repair, farming: 2.2% (Oregon 8.6%)"></i><b style="left:35.8%"></b></span><span>2.2%</span></div>
+<p class="srcl">Source: Census ACS 2020-24, table C24010. Small groups have wide margins of error.<sup class="c"><a href="#s1">1</a></sup></p>
+</div>
+</div>
+<div class="stats" style="margin-top:22px">
+<div class="stat"><div class="n r">21%</div><div class="l">of working residents mostly work from home (Oregon 19%)<sup class="c"><a href="#s1">1</a></sup></div></div>
+<div class="stat"><div class="n">2%</div><div class="l">of working residents are in construction trades (Oregon 9%)<sup class="c"><a href="#s1">1</a></sup></div></div>
+<div class="stat"><div class="n">23%</div><div class="l">work in teaching, arts, social work, law or media (Oregon 12%)<sup class="c"><a href="#s1">1</a></sup></div></div>
+</div>
+</figure>
+<section>
+<p>Two things stand out. First, remote work isn't a big Ashland advantage. About 21% of working residents mostly work from home, give or take 4 points, close to Oregon's 19%.<sup class="c"><a href="#s1">1</a></sup> Ashland isn't drawing an unusual number of remote workers. Second, very few residents work in construction: about 2%, compared with 9% statewide.<sup class="c"><a href="#s1">1</a></sup> The people who would build new homes mostly live elsewhere too.</p>
 <p>Price alone doesn't explain it. Hood River, Hailey and Bend all have pricier homes than Ashland and roughly twice its share of households with kids. One thing they share is that they kept building. Since 2000, Bend built 52% of its homes, Hailey 34% and Hood River 32%. Ashland built 21%.<sup class="c"><a href="#s1">1</a></sup></p>
 </section>
 <figure class="chart wide">
 <h3>Expensive towns can still have lots of kids</h3>
 <p class="cap">Median home value against the share of households with children under 18</p>
-<div class="lg"><span><i class="sw" style="background:var(--red)"></i>Ashland</span><span><i class="sw" style="background:var(--ink)"></i>Other Oregon towns</span><span><i class="sw" style="border:1.5px solid var(--gray)"></i>Similar towns in other states</span></div>
+<div class="lg"><span><i class="snext" style="background:var(--red)"></i>Ashland</span><span><i class="snext" style="background:var(--ink)"></i>Other Oregon towns</span><span><i class="snext" style="border:1.5px solid var(--gray)"></i>Similar towns in other states</span></div>
 <svg id="scatter" role="img" aria-label="Scatter plot of median home value against share of households with children"></svg>
 <p class="srcl">Source: Census ACS 2020-24.<sup class="c"><a href="#s1">1</a></sup></p>
 </figure>
 <section>
-<h3 class="sub">Two more pressures</h3>
-<p><b>Wildfire.</b> A Federal Reserve study found that the most destructive wildfires raise the number of people moving out of an area, with no change in how many move in.<sup class="c"><a href="#s7">7</a></sup> The 2020 Almeda Fire destroyed much of the housing in Talent and Phoenix, Ashland's cheaper neighbors.</p>
-<p><b>Tourism is changing.</b> The city's 2025 economic study notes a shift toward younger, outdoor-focused visitors and away from traditional arts institutions like the Oregon Shakespeare Festival.<sup class="c"><a href="#s5">5</a></sup> That shift could help a family message.</p>
+<h3 class="sub">Wildfire and smoke</h3>
+<p>A Federal Reserve study found that the most destructive wildfires raise the number of people moving out of an area, with no change in how many move in.<sup class="c"><a href="#s7">7</a></sup> The 2020 Almeda Fire destroyed much of the housing in Talent and Phoenix, Ashland's cheaper neighbors. Smoke matters too. In 2016, 85% of residents said Ashland's air quality was good. In 2024, only 55% did.<sup class="c"><a href="#s50">50</a></sup> For a town that sells itself on the outdoors, that's a real threat.</p>
+<h3 class="sub">Tourism, trails and the mountain bike fight</h3>
+<p>Tourism is one of the few things almost everyone in Ashland has an opinion about. Here is what the numbers say.</p>
+<p><b>Visitors are back, and they're getting younger.</b> Between April 2025 and April 2026, visitors spent about $91.7 million in Ashland, up 22% from the year before, over 1.3 million visitor days. About 29% of visitors were 25 to 44.<sup class="c"><a href="#s47">47</a></sup> The Oregon Shakespeare Festival is recovering too. Its 2025 ticket sales were up 42% from 2024, but it still has fewer than half the members it had in 2019.<sup class="c"><a href="#s48">48</a></sup> The city's own study says the visitor mix is shifting toward younger, outdoor-focused travelers.<sup class="c"><a href="#s5">5</a></sup> Across Jackson County, travelers spent $730 million in 2024, supporting about 5,630 jobs.<sup class="c"><a href="#s55">55</a></sup> Outdoor recreation trips alone brought in about $345 million of that kind of spending in the county in 2022.<sup class="c"><a href="#s53">53</a></sup></p>
+<p><b>Visitors help pay for things residents use.</b> The city collects about $3 million a year from its 10% hotel tax and about $3 million from its 5% restaurant tax. Most of the hotel tax goes into the general fund, and most of the restaurant tax pays for streets and parks.<sup class="c"><a href="#s49">49</a></sup></p>
+</section>
+<figure class="chart wide">
+<h3>Where Ashland's visitor taxes go</h3>
+<p class="cap">Each tax brings in roughly $3 million a year</p>
+<p class="fl">Hotel tax (10%)</p>
+<div class="flow"><div style="flex:69;background:var(--ink)" data-tip="69.04% to the general fund (police, fire, other city services)">69% city general fund</div><div style="flex:31;background:var(--b2)" data-tip="30.96% to tourism promotion and tourism facilities">31% tourism</div></div>
+<p class="fl">Restaurant tax (5%)</p>
+<div class="flow"><div style="flex:73;background:var(--ink)" data-tip="About 73% of what the city keeps goes to street repair">73% streets</div><div style="flex:25;background:var(--red)" data-tip="About 25% goes to Ashland Parks and Recreation projects">25% parks</div><div style="flex:2;background:var(--gray)" data-tip="About 2% covers running the tax"></div></div>
+<p class="srcl">Restaurant tax shares are of what's left after businesses keep 5% for collection costs. The restaurant tax ends in 2030 unless voters renew it. Source: City of Ashland, "Your Taxes at Work."<sup class="c"><a href="#s49">49</a></sup></p>
+</figure>
+<section>
+<p><b>But tourism jobs don't pay enough to raise a family here.</b> Restaurants, hotels, arts and recreation make up about 27% of the jobs in Ashland, and one in five local jobs pays $1,250 a month or less.<sup class="c"><a href="#s46">46</a></sup> A USDA study of tourism towns found the same trade-off nationally. Tourism brings more jobs and income, but it also pushes up housing costs.<sup class="c"><a href="#s54">54</a></sup> Tourism keeps Ashland alive, but more of it won't bring families back on its own.</p>
+<p><b>Mountain biking is where the fight is.</b> Ashland is known as a bike town, and it made Outside magazine's 2024 top 10.<sup class="c"><a href="#s47">47</a></sup> Mountain biking also gets heated. In November 2025, a former city councilor filed ethics complaints over a parks committee vote to recommend the Dormouse Trail. That's a one-mile beginner bike loop on the hillside above Lithia Park, estimated at $30,000.<sup class="c"><a href="#s51">51</a></sup> Supporters pointed to a much bigger project: a new jump trail at Mt. Ashland. The local mountain bike club raised about $150,000 for it, mostly from a state grant and its own members.<sup class="c"><a href="#s52">52</a></sup></p>
+<p>What do families actually want? In the Parks department's 2025 youth and family survey, trails ranked as the third favorite activity, after swimming and soccer. When families described their hopes for the future, 21% asked for more biking: a pump track, trails close to town, and lessons. But when asked what's missing, more of them asked for kids' programs, sports fields and a better pool.<sup class="c"><a href="#s50">50</a></sup></p>
+</section>
+<figure class="chart">
+<h3>What Ashland families asked Parks for</h3>
+<p class="cap">Share of answers naming each gap, 2025 youth and family survey (155 answers)</p>
+<div class="pair"><span>More programs for kids and teens</span><span class="pb"><i style="width:85.0%;background:var(--gray)" data-tip="More programs for kids and teens: 34%"></i></span><span>34%</span><span>More sports fields</span><span class="pb"><i style="width:65.0%;background:var(--gray)" data-tip="More sports fields: 26%"></i></span><span>26%</span><span>Bigger or year-round pool</span><span class="pb"><i style="width:52.5%;background:var(--gray)" data-tip="Bigger or year-round pool: 21%"></i></span><span>21%</span><span>More or better playgrounds</span><span class="pb"><i style="width:30.0%;background:var(--gray)" data-tip="More or better playgrounds: 12%"></i></span><span>12%</span><span>More beginner bike trails, pump track</span><span class="pb"><i style="width:22.5%;" data-tip="More beginner bike trails, pump track: 9%"></i></span><span>9%</span><span>A youth center</span><span class="pb"><i style="width:10.0%;background:var(--gray)" data-tip="A youth center: 4%"></i></span><span>4%</span></div>
+<p class="srcl">Answers could name more than one gap. This was an opt-in online survey, not a random sample. Source: Ashland Parks and Recreation, PROS Plan Youth and Family Focus Group, 2025.<sup class="c"><a href="#s50">50</a></sup></p>
+</figure>
+<section>
+<p><b>What this means for AFAM.</b> The numbers back a simple position that should be easier to agree on than the current fight.</p>
+<ul class="facts">
+<li><b>Treat beginner trails as a family asset, not a tourist attraction.</b> The family survey asks for trails close to town, a pump track and lessons, which is what the Dormouse loop is designed to be.</li>
+<li><b>Keep bikes in proportion.</b> Bike trails are one family request out of six. Youth programs, fields and a year-round pool came up more often.</li>
+<li><b>Ask for real counts before arguing about who "controls" the trails.</b> I couldn't find a public count of how many trail users are locals vs. visitors, or bikers vs. hikers. AFAM could ask the Forest Service, Parks and Travel Ashland for trail counter data. Without it, both sides are guessing.</li>
+<li><b>Point some tourism money at families.</b> Hotel and restaurant taxes already pay for parks. The parks share of the restaurant tax is for building and fixing things. Pushing it toward family facilities like fields, a pool or a pump track is a choice for the council and the elected Parks Commission, not a ballot measure. The catch: the restaurant tax itself expires in 2030, and renewing it will take a public vote.<sup class="c"><a href="#s49">49</a></sup></li>
+</ul>
 </section>
 
 <section><h2 id="ch3"><span class="kick">Chapter 3</span><span class="ht">The rules of the game: what the charter and zoning code allow</span></h2>
 <p class="lead">Before picking a plan, you need to know who gets to say yes. I read Ashland's city charter and its land use code to find out. Three things stand out.</p>
-<h3 class="sub">1. Many money moves need a public vote</h3>
-<p>The charter is the city's constitution. It says the city can only issue bonds if a majority of voters approve them.<sup class="c"><a href="#s27">27</a></sup> Any tax on selling homes (a "transfer tax") also needs a public vote, a rule voters added in 2006.<sup class="c"><a href="#s27">27</a></sup> And in November 2026, voters passed Measure 15-243. It requires a public vote for any new or higher fee or tax on utility bills that doesn't pay for the utility itself.<sup class="c"><a href="#s28">28</a></sup> Just before the vote, the council made its $5.15 a month parks fee on utility bills permanent.<sup class="c"><a href="#s29">29</a></sup></p>
+<h3 class="sub">1. Voters have the final say on most big spending</h3>
+<p>The charter is the city's constitution, and it keeps the checkbook partly in voters' hands. It says the city can only issue bonds if a majority of voters approve them.<sup class="c"><a href="#s27">27</a></sup> Any tax on selling homes (a "transfer tax") also needs a public vote, a rule voters added in 2006.<sup class="c"><a href="#s27">27</a></sup> And in November 2026, voters passed Measure 15-243. It requires a public vote for any new or higher fee or tax on utility bills that doesn't pay for the utility itself.<sup class="c"><a href="#s28">28</a></sup> Just before the vote, the council made its $5.15 a month parks fee on utility bills permanent.<sup class="c"><a href="#s29">29</a></sup></p>
 <p>Put simply: the council can't fund a big family housing or child care program on its own. If it costs real money, it probably goes to the ballot. That makes AFAM's ability to win votes more important than its ability to win council meetings.</p>
 </section>
 <figure class="chart wide">
@@ -313,12 +414,38 @@ ul.facts{padding-left:20px;margin:0 0 1.1em}ul.facts li{margin-bottom:.6em}
 </figure>
 <section>
 <h3 class="sub">3. The zoning code allows small homes, but mostly too small for families</h3>
-<p>Ashland has done more than most people know. It dropped minimum parking requirements citywide.<sup class="c"><a href="#s30">30</a></sup> It allows backyard cottages (ADUs) on most residential lots without a special permit. It allows duplexes and other "middle housing" that state law now requires.<sup class="c"><a href="#s30">30</a></sup> It limits new vacation rentals in homes to owners who live on site.<sup class="c"><a href="#s30">30</a></sup> And it named two "Climate Friendly Areas," near the railroad district and the Transit Triangle, where apartments can be taller and denser.<sup class="c"><a href="#s30">30</a></sup></p>
-<p>The catch is size. Family homes need two or three bedrooms. But in Ashland:</p>
+<p>Zoning is the city's rulebook for what can be built where. Most of Ashland's neighborhoods are zoned R-1, which was written for one house per lot. The R-2 and R-3 zones allow apartments and townhouses. The rules in each zone set how big a building can be, how many homes fit on a lot, and how tall they can go.</p>
+<p>Ashland has done more than most people know. It dropped minimum parking requirements citywide.<sup class="c"><a href="#s30">30</a></sup> It allows backyard cottages (ADUs) on most residential lots with just a building permit, and it charges smaller fees for homes under 800 square feet.<sup class="c"><a href="#s60">60</a></sup> Since 2021, it has allowed duplexes on every residential lot, which state law requires of a city Ashland's size.<sup class="c"><a href="#s60">60</a></sup><sup class="c"><a href="#s67">67</a></sup> It limits new vacation rentals in homes to owners who live on site.<sup class="c"><a href="#s30">30</a></sup> And it named two "Climate Friendly Areas," near the railroad district and the Transit Triangle, where apartments can be taller and denser.<sup class="c"><a href="#s30">30</a></sup></p>
+<p>The catch is size. A family with two kids needs two or three bedrooms. In the U.S., the typical new condo or townhouse built for sale in 2025 was 1,170 square feet.<sup class="c"><a href="#s63">63</a></sup> Here is what Ashland allows.</p>
 <ul class="facts">
-<li>A backyard cottage can be at most 1,000 square feet in single-family zones, and only 500 square feet in the multifamily zones (R-2 and R-3). It also can't be more than half the size of the main house.<sup class="c"><a href="#s30">30</a></sup> Five hundred square feet is a studio or one bedroom.</li>
-<li>Cottage clusters are allowed, but each cottage is capped at 1,000 square feet, and three of every four must be 800 or smaller. There's no density bonus for building them.<sup class="c"><a href="#s30">30</a></sup></li>
-<li>New land annexed into the city must set aside at least 25% of the homes as affordable, and build at least 90% of the allowed homes, with deed limits of up to 60 years.<sup class="c"><a href="#s30">30</a></sup> That's a good goal. It also adds cost to the land that has the most room for family homes. I couldn't find data on whether it has slowed annexations. AFAM should ask the city. Chapter 6 shows how rules like this have worked elsewhere.</li>
+<li><b>Backyard cottages.</b> In R-1, a backyard cottage can be up to 1,000 square feet, but never more than half the size of the main house.<sup class="c"><a href="#s30">30</a></sup> Behind a typical 1,400 square foot house, that means 700 square feet at most. In the R-2 and R-3 zones, where the city most wants more homes, the cap is 500 square feet.<sup class="c"><a href="#s30">30</a></sup> That's a studio or a small one-bedroom.</li>
+<li><b>Cottage clusters.</b> Groups of 3 to 12 small homes are allowed, but each can be at most 1,000 square feet, and three of every four must be 800 or smaller. There's no density bonus, so a builder can't fit more homes on the land than a regular subdivision would.<sup class="c"><a href="#s30">30</a></sup><sup class="c"><a href="#s60">60</a></sup></li>
+<li><b>Duplexes, but not much more.</b> Oregon's 2019 "middle housing" law makes larger cities allow triplexes, fourplexes, townhouses and cottage clusters on single-family lots. Ashland, with about 21,000 people, counts as a medium city, so state law only requires duplexes.<sup class="c"><a href="#s67">67</a></sup> Ashland could go further on its own.</li>
+<li><b>Apartment zones that don't fit apartments.</b> The city's own 2023 housing plan found that limits on density, height and lot coverage in R-2 and R-3 mean small lots there "rarely" support larger apartment buildings.<sup class="c"><a href="#s60">60</a></sup></li>
+<li><b>Not enough land with pipes and roads.</b> The same plan found Ashland doesn't have enough land ready to build on for the next five years, because land needs water, sewer and roads first.<sup class="c"><a href="#s60">60</a></sup></li>
+<li><b>Strings on new land.</b> Land annexed into the city must set aside at least 25% of the homes as affordable, and build at least 90% of the allowed homes, with deed limits of up to 60 years.<sup class="c"><a href="#s30">30</a></sup> That's a good goal. It also adds cost to the land that has the most room for family homes. I couldn't find data on whether it has slowed annexations. AFAM should ask the city. Chapter 6 shows how rules like this have worked elsewhere.</li>
+</ul>
+</section>
+<figure class="chart">
+<h3>How big can a backyard home be?</h3>
+<p class="cap">Largest accessory dwelling allowed, in square feet</p>
+<div class="pair">
+<span>Ashland, R-2 and R-3 zones</span><span class="pb"><i style="width:41.7%" data-tip="500 sq ft"></i></span><span>500</span>
+<span>Ashland, R-1, behind a 1,400 sq ft house</span><span class="pb"><i style="width:58.3%" data-tip="Half of a 1,400 sq ft house: 700 sq ft"></i></span><span>700</span>
+<span>Portland</span><span class="pb"><i style="width:66.7%;background:var(--ink)" data-tip="800 sq ft or 75% of the house, whichever is smaller"></i></span><span>800</span>
+<span>Bend (up to two per lot)</span><span class="pb"><i style="width:66.7%;background:var(--ink)" data-tip="800 sq ft, and Bend allows two per lot"></i></span><span>800</span>
+<span>Ashland, R-1, behind a 2,000+ sq ft house</span><span class="pb"><i style="width:83.3%;background:var(--ink)" data-tip="1,000 sq ft cap"></i></span><span>1,000</span>
+<span>For comparison: typical new U.S. condo or townhouse</span><span class="pb"><i style="width:97.5%;background:var(--gray)" data-tip="Median new multifamily unit built for sale, 2025: 1,170 sq ft"></i></span><span>1,170</span>
+</div>
+<p class="srcl">Ashland's R-1 cap is actually generous. The binding limits are the 500 square foot cap in R-2 and R-3 and the half-the-house rule. Sources: Ashland Land Use Ordinance; City of Portland; City of Bend; Census Characteristics of New Housing, 2025.<sup class="c"><a href="#s30">30</a></sup><sup class="c"><a href="#s61">61</a></sup><sup class="c"><a href="#s62">62</a></sup><sup class="c"><a href="#s63">63</a></sup></p>
+</figure>
+<section>
+<p><b>What would change it.</b> None of these need a public vote. They are code changes the planning commission can recommend and the council can adopt:</p>
+<ul class="facts">
+<li>Raise the backyard cottage cap in R-2 and R-3 to at least 800 square feet, like Portland and Bend, and drop or loosen the half-the-house rule.</li>
+<li>Let cottages be big enough for a two- or three-bedroom family home, and give cottage clusters a density bonus.</li>
+<li>Allow triplexes, fourplexes and townhouses in R-1, as Oregon's larger cities must.</li>
+<li>Fix the R-2 and R-3 limits the city's own plan flagged.</li>
 </ul>
 <p>Then there are fees. Ashland charges one-time fees on every new home for roads, parks, water and sewer. They don't scale the way you'd hope.</p>
 </section>
@@ -336,12 +463,31 @@ ul.facts{padding-left:20px;margin:0 0 1.1em}ul.facts li{margin-bottom:.6em}
 </figure>
 
 <section><h2 id="ch4"><span class="kick">Chapter 4</span><span class="ht">What families look for</span></h2>
-<p class="lead">Researchers keep finding the same short list. For people with kids, it's mostly not about jobs. It's about how daily life feels.</p>
-<p><b>A slower, safer life.</b> University of Minnesota research on people who moved to small towns found the top reasons were a simpler life, safety, affordable housing, outdoor recreation and good schools.<sup class="c"><a href="#s8">8</a></sup> The growth came from people aged 30 to 49.<sup class="c"><a href="#s9">9</a></sup></p>
-<p><b>Being near family.</b> A USDA study found that people who moved back to their hometown mostly came to raise kids near grandparents.<sup class="c"><a href="#s10">10</a></sup> A Minneapolis Fed article says 35% to 45% of rural newcomers grew up in a rural area.<sup class="c"><a href="#s11">11</a></sup> One in four working parents who rely on relatives for child care are moving closer to family.<sup class="c"><a href="#s12">12</a></sup></p>
-<p><b>Schools they trust.</b> Richmond Fed researchers found that better public schools increased migration into rural counties, even after accounting for scenery and climate.<sup class="c"><a href="#s13">13</a></sup></p>
-<p><b>A home they can buy.</b> When home prices rise 10%, births fall about 1% among renters and rise among owners, according to a study published by the National Bureau of Economic Research.<sup class="c"><a href="#s14">14</a></sup> About half of Ashland households rent.<sup class="c"><a href="#s1">1</a></sup></p>
-<p><b>Mountains and a university.</b> A Philadelphia Fed study found that mountains and universities do more to attract people to small towns than to big cities.<sup class="c"><a href="#s15">15</a></sup> Ashland has both. The appeal is there.</p>
+<p class="lead">I pulled together ten studies and surveys about why people, and especially parents, choose where to live. They use different methods and ask different questions. Where they agree is the useful part.</p>
+</section>
+<figure class="chart wide">
+<h3>What the research agrees on</h3>
+<p class="cap">Each column is one study or survey. A filled dot means it found the factor was a major reason. A hollow dot means it showed up, but smaller. Blank means the study didn't measure it or didn't find it.</p>
+<div class="mx" style="--n:10"><span></span><span class="mh">1</span><span class="mh">2</span><span class="mh">3</span><span class="mh">4</span><span class="mh">5</span><span class="mh">6</span><span class="mh">7</span><span class="mh">8</span><span class="mh">9</span><span class="mh">10</span><span class="mh">Major</span><span class="ml">A home they can afford</span><span class="md"><i class="f" data-tip="A home they can afford / Census: a major factor"></i></span><span class="md"><i class="f" data-tip="A home they can afford / NAR: a major factor"></i></span><span class="md"><i class="f" data-tip="A home they can afford / UMN: a major factor"></i></span><span class="md"><i class="" data-tip="A home they can afford / USDA: not measured or not found"></i></span><span class="md"><i class="" data-tip="A home they can afford / Rich. Fed: not measured or not found"></i></span><span class="md"><i class="f" data-tip="A home they can afford / Phil. Fed: a major factor"></i></span><span class="md"><i class="f" data-tip="A home they can afford / NBER: a major factor"></i></span><span class="md"><i class="" data-tip="A home they can afford / Headw.: not measured or not found"></i></span><span class="md"><i class="" data-tip="A home they can afford / BPC: not measured or not found"></i></span><span class="md"><i class="" data-tip="A home they can afford / Ashland: not measured or not found"></i></span><span class="mc">5</span><span class="ml">Near family</span><span class="md"><i class="f" data-tip="Near family / Census: a major factor"></i></span><span class="md"><i class="f" data-tip="Near family / NAR: a major factor"></i></span><span class="md"><i class="" data-tip="Near family / UMN: not measured or not found"></i></span><span class="md"><i class="f" data-tip="Near family / USDA: a major factor"></i></span><span class="md"><i class="" data-tip="Near family / Rich. Fed: not measured or not found"></i></span><span class="md"><i class="" data-tip="Near family / Phil. Fed: not measured or not found"></i></span><span class="md"><i class="" data-tip="Near family / NBER: not measured or not found"></i></span><span class="md"><i class="" data-tip="Near family / Headw.: not measured or not found"></i></span><span class="md"><i class="f" data-tip="Near family / BPC: a major factor"></i></span><span class="md"><i class="" data-tip="Near family / Ashland: not measured or not found"></i></span><span class="mc">4</span><span class="ml">Outdoors and nature</span><span class="md"><i class="" data-tip="Outdoors and nature / Census: not measured or not found"></i></span><span class="md"><i class="o" data-tip="Outdoors and nature / NAR: mentioned, smaller factor"></i></span><span class="md"><i class="f" data-tip="Outdoors and nature / UMN: a major factor"></i></span><span class="md"><i class="" data-tip="Outdoors and nature / USDA: not measured or not found"></i></span><span class="md"><i class="o" data-tip="Outdoors and nature / Rich. Fed: mentioned, smaller factor"></i></span><span class="md"><i class="f" data-tip="Outdoors and nature / Phil. Fed: a major factor"></i></span><span class="md"><i class="" data-tip="Outdoors and nature / NBER: not measured or not found"></i></span><span class="md"><i class="f" data-tip="Outdoors and nature / Headw.: a major factor"></i></span><span class="md"><i class="" data-tip="Outdoors and nature / BPC: not measured or not found"></i></span><span class="md"><i class="o" data-tip="Outdoors and nature / Ashland: mentioned, smaller factor"></i></span><span class="mc">3</span><span class="ml">Good schools</span><span class="md"><i class="" data-tip="Good schools / Census: not measured or not found"></i></span><span class="md"><i class="f" data-tip="Good schools / NAR: a major factor"></i></span><span class="md"><i class="f" data-tip="Good schools / UMN: a major factor"></i></span><span class="md"><i class="" data-tip="Good schools / USDA: not measured or not found"></i></span><span class="md"><i class="f" data-tip="Good schools / Rich. Fed: a major factor"></i></span><span class="md"><i class="" data-tip="Good schools / Phil. Fed: not measured or not found"></i></span><span class="md"><i class="" data-tip="Good schools / NBER: not measured or not found"></i></span><span class="md"><i class="" data-tip="Good schools / Headw.: not measured or not found"></i></span><span class="md"><i class="" data-tip="Good schools / BPC: not measured or not found"></i></span><span class="md"><i class="" data-tip="Good schools / Ashland: not measured or not found"></i></span><span class="mc">3</span><span class="ml">Safe, slower, good neighborhood</span><span class="md"><i class="o" data-tip="Safe, slower, good neighborhood / Census: mentioned, smaller factor"></i></span><span class="md"><i class="f" data-tip="Safe, slower, good neighborhood / NAR: a major factor"></i></span><span class="md"><i class="f" data-tip="Safe, slower, good neighborhood / UMN: a major factor"></i></span><span class="md"><i class="" data-tip="Safe, slower, good neighborhood / USDA: not measured or not found"></i></span><span class="md"><i class="" data-tip="Safe, slower, good neighborhood / Rich. Fed: not measured or not found"></i></span><span class="md"><i class="" data-tip="Safe, slower, good neighborhood / Phil. Fed: not measured or not found"></i></span><span class="md"><i class="" data-tip="Safe, slower, good neighborhood / NBER: not measured or not found"></i></span><span class="md"><i class="" data-tip="Safe, slower, good neighborhood / Headw.: not measured or not found"></i></span><span class="md"><i class="" data-tip="Safe, slower, good neighborhood / BPC: not measured or not found"></i></span><span class="md"><i class="" data-tip="Safe, slower, good neighborhood / Ashland: not measured or not found"></i></span><span class="mc">2</span><span class="ml">Close to work</span><span class="md"><i class="o" data-tip="Close to work / Census: mentioned, smaller factor"></i></span><span class="md"><i class="f" data-tip="Close to work / NAR: a major factor"></i></span><span class="md"><i class="" data-tip="Close to work / UMN: not measured or not found"></i></span><span class="md"><i class="" data-tip="Close to work / USDA: not measured or not found"></i></span><span class="md"><i class="" data-tip="Close to work / Rich. Fed: not measured or not found"></i></span><span class="md"><i class="" data-tip="Close to work / Phil. Fed: not measured or not found"></i></span><span class="md"><i class="" data-tip="Close to work / NBER: not measured or not found"></i></span><span class="md"><i class="" data-tip="Close to work / Headw.: not measured or not found"></i></span><span class="md"><i class="" data-tip="Close to work / BPC: not measured or not found"></i></span><span class="md"><i class="" data-tip="Close to work / Ashland: not measured or not found"></i></span><span class="mc">1</span><span class="ml">Child care</span><span class="md"><i class="" data-tip="Child care / Census: not measured or not found"></i></span><span class="md"><i class="" data-tip="Child care / NAR: not measured or not found"></i></span><span class="md"><i class="" data-tip="Child care / UMN: not measured or not found"></i></span><span class="md"><i class="" data-tip="Child care / USDA: not measured or not found"></i></span><span class="md"><i class="" data-tip="Child care / Rich. Fed: not measured or not found"></i></span><span class="md"><i class="" data-tip="Child care / Phil. Fed: not measured or not found"></i></span><span class="md"><i class="" data-tip="Child care / NBER: not measured or not found"></i></span><span class="md"><i class="" data-tip="Child care / Headw.: not measured or not found"></i></span><span class="md"><i class="f" data-tip="Child care / BPC: a major factor"></i></span><span class="md"><i class="" data-tip="Child care / Ashland: not measured or not found"></i></span><span class="mc">1</span><span class="ml">Things for kids to do</span><span class="md"><i class="" data-tip="Things for kids to do / Census: not measured or not found"></i></span><span class="md"><i class="o" data-tip="Things for kids to do / NAR: mentioned, smaller factor"></i></span><span class="md"><i class="" data-tip="Things for kids to do / UMN: not measured or not found"></i></span><span class="md"><i class="" data-tip="Things for kids to do / USDA: not measured or not found"></i></span><span class="md"><i class="" data-tip="Things for kids to do / Rich. Fed: not measured or not found"></i></span><span class="md"><i class="" data-tip="Things for kids to do / Phil. Fed: not measured or not found"></i></span><span class="md"><i class="" data-tip="Things for kids to do / NBER: not measured or not found"></i></span><span class="md"><i class="" data-tip="Things for kids to do / Headw.: not measured or not found"></i></span><span class="md"><i class="" data-tip="Things for kids to do / BPC: not measured or not found"></i></span><span class="md"><i class="f" data-tip="Things for kids to do / Ashland: a major factor"></i></span><span class="mc">1</span></div>
+<div class="mlg"><span><i class="f"></i>Major factor</span><span><i class="o"></i>Smaller factor</span></div>
+<ol class="mk"><li>Census, why people move (2022)</li><li>Realtors survey of buyers 35 to 44 (2025)</li><li>U. of Minnesota, rural newcomers</li><li>USDA, people who move home</li><li>Richmond Fed, rural migration</li><li>Philadelphia Fed, small-town amenities</li><li>NBER, home prices and births</li><li>Headwaters Economics, recreation counties</li><li>Bipartisan Policy Center, child care moves</li><li>Ashland Parks family survey (2025)</li></ol>
+<p class="srcl">The dots are my reading of each source. Studies measured different things (surveys, census data, statistical models), so counting dots shows where evidence agrees, not how strong each factor is. Sources: <sup class="c"><a href="#s56">56</a></sup><sup class="c"><a href="#s57">57</a></sup><sup class="c"><a href="#s8">8</a></sup><sup class="c"><a href="#s10">10</a></sup><sup class="c"><a href="#s13">13</a></sup><sup class="c"><a href="#s15">15</a></sup><sup class="c"><a href="#s14">14</a></sup><sup class="c"><a href="#s58">58</a></sup><sup class="c"><a href="#s12">12</a></sup><sup class="c"><a href="#s50">50</a></sup></p>
+</figure>
+<section>
+<p>Put together, the evidence sorts into three layers.</p>
+<p><b>1. The gate: a home they can afford.</b> Five of the ten sources put housing at or near the top. It's the most common reason Americans move at all (42% of movers in 2022).<sup class="c"><a href="#s56">56</a></sup> When prices rise, renters have fewer babies.<sup class="c"><a href="#s14">14</a></sup> High big-city prices are part of what pushes people toward small towns in the first place.<sup class="c"><a href="#s15">15</a></sup> About half of Ashland households rent.<sup class="c"><a href="#s1">1</a></sup> If a family can't get in the door, nothing else on this list matters.</p>
+<p><b>2. The deciders: family, schools and the neighborhood.</b> Once a family can afford a few places, these decide between them. Being near family is the second most common reason Americans move (27% of movers).<sup class="c"><a href="#s56">56</a></sup> Among home buyers aged 35 to 44, 65% said neighborhood quality mattered, 43% said being near friends and family, and about a third said schools.<sup class="c"><a href="#s57">57</a></sup> Rural newcomers in Minnesota said the same things: a simpler, safer life and good schools.<sup class="c"><a href="#s8">8</a></sup></p>
+<p><b>3. The draw: nature, outdoors and things to do.</b> Mountains, trails and public land show up in almost every source, but usually as the reason a town is on the list, not the reason a family can make it work. Counties built around outdoor recreation gain new residents while similar counties lose them.<sup class="c"><a href="#s58">58</a></sup> But the same research warns that these places tend to have higher living costs and lower pay per job.<sup class="c"><a href="#s58">58</a></sup><sup class="c"><a href="#s54">54</a></sup></p>
+<p>Two gaps in the evidence matter for Ashland. Child care shows up in only one preference study, but that's because most surveys don't ask about it. The supply numbers below show it's a real barrier here. Jobs also matter less than you'd expect for small-town movers, though 55% of buyers aged 35 to 44 still want to be near work.<sup class="c"><a href="#s57">57</a></sup> That's why the commute numbers in Chapter 2 matter.</p>
+<h3 class="sub">What this means for Ashland, factor by factor</h3>
+<p><b>Being near family: turn grandparents into recruiters.</b> People who move back to their hometown mostly come to raise kids near grandparents.<sup class="c"><a href="#s10">10</a></sup> One in four working parents who rely on relatives for child care are moving closer to family.<sup class="c"><a href="#s12">12</a></sup> Ashland has more than 6,300 residents aged 65 and older,<sup class="c"><a href="#s1">1</a></sup> and many of them have grown children living somewhere else. That's an advantage AFAM can act on:</p>
+<ul class="facts">
+<li><b>Make room for family on the lot.</b> A grandparent who wants an adult child's family nearby can build a backyard home, but only a small one (see Chapter 3). Bigger backyard cottages are the zoning fix that turns grandparents into housing.</li>
+<li><b>A "come home" campaign.</b> Reach Ashland High and SOU alumni through reunions, alumni lists and parents still in town. Pair it with job listings from local employers and the school district. I haven't found a study showing how well campaigns like this work, so track results.</li>
+<li><b>Sell the grandparents.</b> For a young family, free child care from Grandma is a real reason to move. AFAM's message to adult children can say that directly.</li>
+</ul>
+<p><b>Good schools: Ashland's are strong, and families don't know it.</b> In the research, "good schools" means test scores and graduation rates. The Richmond Fed study used test scores and dropout rates.<sup class="c"><a href="#s13">13</a></sup> By that measure, Ashland does well. In 2024-25, 68% of Ashland students met the state reading standard, compared with 43% statewide. In math it was 51% compared with 32%. The district says it ranked sixth of 183 Oregon districts in reading and math.<sup class="c"><a href="#s59">59</a></sup> The risk is perception. Two school closures and falling enrollment can make parents think something is wrong, even when test scores say otherwise. AFAM can tell the test score story to the families it's trying to attract.</p>
+<p><b>Nature and the university: Ashland has both.</b> The Philadelphia Fed found that mountains, coastline and universities do more to draw people to small towns than to big cities.<sup class="c"><a href="#s15">15</a></sup> See "Is Ashland a mountain town?" below for what may be missing.</p>
 <p><b>Child care that exists.</b> Only 14% of Jackson County babies and toddlers have access to a licensed child care spot. Statewide it's 23%.<sup class="c"><a href="#s16">16</a></sup> If parents can't work, they can't move here.</p>
 </section>
 <figure class="chart">
@@ -356,13 +502,25 @@ ul.facts{padding-left:20px;margin:0 0 1.1em}ul.facts li{margin-bottom:.6em}
 </figure>
 <section>
 <h3 class="sub">What about culture and vibe?</h3>
-<p>A fun, welcoming town matters. But for Ashland it ranks below housing, for a simple reason: Ashland already has more of it than most towns. The Philadelphia Fed found that mountains and a university are exactly what pull people to small towns.<sup class="c"><a href="#s15">15</a></sup> Ashland has both.</p>
+<p>A fun, welcoming town matters. But for Ashland it ranks below housing, for a simple reason: Ashland already has more of it than most towns. In the research summary above, the outdoors and a lively town are usually what put a place on a family's list, not what lets them move there.</p>
 <p>There's also a risk. When a town gets more attractive but doesn't add homes, prices usually go up. That's a standard idea in urban economics, not an Ashland study. More appeal without more homes could push families out faster.</p>
 <p>Two parts of vibe still matter a lot:</p>
 <ul class="facts">
 <li><b>A family vibe isn't the same as a general vibe.</b> Ashland's culture is built around theater, wine, retirees and students. A young parent visiting may not picture their kids here. Playgrounds, kid events and family-friendly downtown hours are cheap and need no vote.</li>
 <li><b>Vibe helps families stay.</b> Minnesota towns attract people in their 30s and 40s and then lose them.<sup class="c"><a href="#s11">11</a></sup> Friendships and feeling welcome are a big part of who stays. Family events are also how AFAM meets the parents it will need later.</li>
 </ul>
+<h3 class="sub">Is Ashland a mountain town?</h3>
+<p>Ashland sits under 7,500-foot peaks, has a ski area 30 minutes away, and has trails that start at the edge of Lithia Park. Still, many people don't think of it as a "mountain town" the way they think of Bend or Hood River. Here's what research says people value about mountain places, and where Ashland may fall short.</p>
+<p><b>What people seem to value.</b> Studies rarely ask about "mountains" alone. They measure a bundle. Headwaters Economics found that recreation counties tend to have cooler summers, more public land, and more lakes and rivers.<sup class="c"><a href="#s58">58</a></sup> A University of Wyoming interview study in the Tetons found people were attached to the scenery, the small-town feel and a conservation-minded culture.<sup class="c"><a href="#s68">68</a></sup> The common thread is daily access to the outdoors, not just a view.</p>
+<p><b>What Ashland has.</b> A national forest watershed with a trail network the Forest Service expanded by about 30 miles in its 2015 plan.<sup class="c"><a href="#s66">66</a></sup> A ski area. A spot on Outside magazine's 2024 list of top bike towns.<sup class="c"><a href="#s47">47</a></sup> And 93% of residents rate local paths and trails good or excellent.<sup class="c"><a href="#s50">50</a></sup></p>
+<p><b>Where Ashland may fall short.</b> This part is my read. I couldn't find a study on how people see Ashland specifically.</p>
+<ul class="facts">
+<li><b>Snow isn't reliable.</b> Mt. Ashland never opened in the 2013-14 season.<sup class="c"><a href="#s64">64</a></sup> In late December 2025, it paused operations with snowfall 70% below average.<sup class="c"><a href="#s65">65</a></sup> A mountain town's winter identity depends on a ski area that can count on its season.</li>
+<li><b>Smoke is eating summer.</b> The share of residents who rate air quality as good fell from 85% in 2016 to 55% in 2024.<sup class="c"><a href="#s50">50</a></sup> Smoke takes away the season when families use the outdoors most.</li>
+<li><b>The brand says theater, not trails.</b> Ashland has sold itself as the Shakespeare town for decades. The city's own study says visitors are shifting toward outdoor-focused travelers.<sup class="c"><a href="#s5">5</a></sup> The town's image is catching up slowly.</li>
+<li><b>Too little for beginners and kids.</b> Families in the 2025 Parks survey asked for beginner bike trails close to town, a pump track and lessons.<sup class="c"><a href="#s50">50</a></sup> Mountain towns that feel like mountain towns usually have outdoor programs kids can grow up in.</li>
+</ul>
+<p>None of these are housing problems, and none of them need a public vote. A youth outdoor program, a pump track, beginner trails and an indoor backup for smoky days are all things AFAM, Parks and local clubs can push for.</p>
 </section>
 
 <section class="crux">
@@ -386,15 +544,15 @@ ul.facts{padding-left:20px;margin:0 0 1.1em}ul.facts li{margin-bottom:.6em}
 <p class="lead">AFAM's guiding policy should be to create openings for families within Ashland's existing neighborhoods and institutions, and to win the public votes needed to pay for them.</p>
 <p>Here's why this one, and not something else:</p>
 <ul class="facts">
-<li><b>It goes after the real block.</b> The diagnosis says families want to come and can't get in. So the policy is about doors, not ads.</li>
-<li><b>It fits the land.</b> Ashland can't sprawl much. The land study and the annexation rules both push growth into existing neighborhoods.<sup class="c"><a href="#s32">32</a></sup><sup class="c"><a href="#s30">30</a></sup></li>
+<li><b>It goes after the real block.</b> Families are already trying to come. About 690 people aged 35 to 49 move to Ashland from outside the county each year, a rate several times the state's.<sup class="c"><a href="#s1">1</a></sup> About 4,750 people drive into Ashland to work every day, and half of those from elsewhere in Oregon earn more than $3,333 a month.<sup class="c"><a href="#s5">5</a></sup><sup class="c"><a href="#s46">46</a></sup> Meanwhile the typical home is worth 8.6 times the typical household's income, compared with 5.8 times statewide, and only about 2.6% of rentals sit empty, compared with 4.2% statewide (that estimate has a wide margin of error).<sup class="c"><a href="#s1">1</a></sup> Lots of interest plus high prices and few openings means demand is outrunning supply. So the policy is about doors, not ads. What we don't have is a survey of families who looked at Ashland and chose somewhere else. AFAM could run one with school district staff and other workers who commute in.</li>
+<li><b>It fits the land.</b> Ashland can't spread out much. The city's 2024 count of land that could still be built on found room for about 2,700 more homes, short of the 3,500 the state says it needs.<sup class="c"><a href="#s32">32</a></sup><sup class="c"><a href="#s31">31</a></sup> Growing outward means "annexing" land, which means bringing land at the edge of town into the city so it can get city water and sewer. Ashland's rules make that slow and costly: annexed land must include at least 25% affordable homes, and the city's 2023 housing plan calls the process "lengthy" and uncertain.<sup class="c"><a href="#s30">30</a></sup><sup class="c"><a href="#s60">60</a></sup> So most new family homes will have to fit inside neighborhoods that already exist.</li>
 <li><b>It fits the charter.</b> Big money needs voters.<sup class="c"><a href="#s27">27</a></sup><sup class="c"><a href="#s28">28</a></sup> A family group that can turn out votes has power the council doesn't.</li>
 <li><b>It turns the older population into an asset.</b> Older owners hold most of the homes. Some want to downsize, rent a cottage or help with kids. The policy works with them, not against them.</li>
 </ul>
 </section>
 <figure class="chart wide">
 <div class="policy">
-<div><p class="ph">We will</p><ul><li>Push for 2 and 3 bedroom homes in existing neighborhoods</li><li>Keep existing homes for people who work here</li><li>Add infant and toddler care spots</li><li>Help the schools stay stable</li><li>Build a voting bloc for families</li></ul></div>
+<div><p class="ph">We will</p><ul><li>Push for 2 and 3 bedroom homes in existing neighborhoods</li><li>Keep existing homes for people who work here</li><li>Add infant and toddler care spots</li><li>Help the schools stay stable</li><li>Put parents on city boards and on the ballot</li></ul></div>
 <div><p class="ph">We won't</p><ul><li>Pay people cash to move here</li><li>Run ad campaigns with no homes behind them</li><li>Fight older residents or frame them as the problem</li><li>Chase every good idea at once</li></ul></div>
 </div>
 </figure>
@@ -449,6 +607,36 @@ ul.facts{padding-left:20px;margin:0 0 1.1em}ul.facts li{margin-bottom:.6em}
 <p class="srcl">Portland: City of Portland, 2025.<sup class="c"><a href="#s45">45</a></sup> Ashland: Housing Production Strategy, 2023, which uses its own method, so treat the comparison as rough.<sup class="c"><a href="#s6">6</a></sup></p>
 </figure>
 <section>
+</section>
+<figure class="chart wide">
+<h3>Did it pay off?</h3>
+<p class="cap">The bottom line for each kind of law. None of these studies counted families with kids directly.</p>
+<div class="gate">
+<div class="gc"><p class="gh">Requiring affordable units</p><ul>
+<li><b>More homes?</b> A trickle. About seven a year in a typical Bay Area town.<sup class="c"><a href="#s40">40</a></sup></li>
+<li><b>Lower prices?</b> No clear effect.<sup class="c"><a href="#s40">40</a></sup></li>
+<li><b>More families?</b> Unclear. In Portland, only 23% of the units were family-sized.<sup class="c"><a href="#s41">41</a></sup></li>
+<li><b>Verdict:</b> Small payoff.</li></ul></div>
+<div class="gc"><p class="gh">Capping rents</p><ul>
+<li><b>More homes?</b> No. Rentals fell 15% in covered buildings.<sup class="c"><a href="#s43">43</a></sup></li>
+<li><b>Lower prices?</b> For people already inside. Citywide rents rose 5.1%.<sup class="c"><a href="#s43">43</a></sup></li>
+<li><b>More families?</b> It helps families who already live there stay. It makes it harder for new ones to get in.<sup class="c"><a href="#s43">43</a></sup></li>
+<li><b>Verdict:</b> Helps insiders, hurts newcomers.</li></ul></div>
+<div class="gc"><p class="gh">Making smaller homes legal</p><ul>
+<li><b>More homes?</b> Yes. More than 43,000 California lots got backyard home permits. Portland permitted 1,400+ homes in three years.<sup class="c"><a href="#s44">44</a></sup><sup class="c"><a href="#s45">45</a></sup></li>
+<li><b>Lower prices?</b> Yes. In Portland, $460K vs. $916K for a new house. In Minneapolis, rents rose 1% vs. 14% statewide.<sup class="c"><a href="#s45">45</a></sup><sup class="c"><a href="#s39">39</a></sup></li>
+<li><b>More families?</b> Not measured, but some of Portland's were three-bedroom homes.<sup class="c"><a href="#s45">45</a></sup></li>
+<li><b>Verdict:</b> Best payoff. The family result still needs proof.</li></ul></div>
+</div>
+</figure>
+<section>
+<h3 class="sub">Wait, how do small homes help families?</h3>
+<p>Fair question. A studio won't house a family of four. Smaller homes help in three ways.</p>
+<ul class="facts">
+<li><b>"Smaller" doesn't mean tiny.</b> It means smaller than a big detached house. Portland's new triplexes and fourplexes included 1,500 square foot, three-bedroom homes at about half the price of a new house.<sup class="c"><a href="#s45">45</a></sup> That's the size a family needs, which is why the Chapter 3 fixes focus on making room for two and three bedrooms.</li>
+<li><b>Each new home frees up another one.</b> When someone moves into a new home, they leave an older one behind. Someone else moves into that one, and so on. Economist Evan Mast found that every 100 new market-rate apartments led to about 70 openings in lower-income neighborhoods within five years.<sup class="c"><a href="#s69">69</a></sup> In Ashland, people 65 and older own 55% of owner-occupied homes.<sup class="c"><a href="#s1">1</a></sup> If an empty-nester couple can move into a nice cottage in town, their three-bedroom house can go to a family. Mast studied apartments in big cities, so applying it to Ashland houses is my inference.</li>
+<li><b>It's the first step.</b> Young couples often rent or buy small before kids. If they can get a foothold in Ashland, they're here when they need the bigger place.</li>
+</ul>
 <p><b>What this means for Ashland.</b> Ashland already has an inclusionary rule on annexed land, and the research suggests it will produce a trickle of homes, not a flood. The bigger opening is in the third kind of law. Portland's family-sized triplexes came from a zoning change made by its council, with no vote and no new tax. This is my reading of the studies. Portland and San Francisco are much bigger markets than Ashland, so expect smaller numbers here.</p>
 </section>
 <section>
@@ -468,6 +656,17 @@ ul.facts{padding-left:20px;margin:0 0 1.1em}ul.facts li{margin-bottom:.6em}
 <p><b>Home sharing: Vermont matches spare rooms with renters.</b> HomeShare Vermont is a nonprofit that matches older homeowners who have spare rooms with people who need a place to live. In its 2024 fiscal year it matched 274 people. Guests paid an average of $359 a month, often in exchange for help around the house. Nearly half of hosts (46%) said they couldn't live safely at home without their homesharer.<sup class="c"><a href="#s37">37</a></sup> An honest limit: this houses single adults, like a young teacher or nurse, not whole families. In Ashland, where people 65 and older own 55% of owned homes, it could free up rooms without any new building.</p>
 <p><b>Retiree volunteers help kids learn.</b> Experience Corps places adults over 55 in elementary schools to tutor. In a randomized trial in Baltimore with 1,194 students, third graders in Experience Corps schools scored significantly higher on reading tests.<sup class="c"><a href="#s38">38</a></sup> That's not proof it attracts families. But it shows that retirees, organized well, can make local schools better, which is what Ashland needs.</p>
 <p><b>Zoning changes are won at council meetings, not the ballot.</b> Minneapolis ended parking minimums, allowed backyard cottages, and allowed up to three homes on every residential lot. From 2017 to 2022 its housing stock grew 12% and rents rose 1%, while rents in the rest of Minnesota rose 14%.<sup class="c"><a href="#s39">39</a></sup> One catch that's easy to miss: 87% of the new homes were in apartment buildings with 20 or more units, and only about 1% in duplexes, triplexes and fourplexes.<sup class="c"><a href="#s39">39</a></sup> Allowing small multi-unit homes alone won't add many homes. Ashland's Climate Friendly Areas, where larger buildings are allowed, matter as much as its neighborhood rules.</p>
+<h3 class="sub">Grassroots efforts that changed how a town feels</h3>
+<p>Vibe sounds soft, but there's research behind it. Gallup and the Knight Foundation interviewed 15,200 people in 26 U.S. communities about what makes people love where they live. Across all 26, the biggest drivers weren't jobs or basic services. They were social offerings (places to meet, events, things to do), openness (whether the town feels welcoming to groups including families), and beauty (parks, playgrounds and trails). Places where people felt more attached also had faster economic growth, though the study couldn't prove which caused which.<sup class="c"><a href="#s70">70</a></sup> Here are groups that changed those things without waiting for city hall.</p>
+<p><b>Oak Cliff, Dallas: neighbors built a "better block" for a weekend.</b> In 2010, a group of residents took one car-heavy block and turned it into the street they wanted for two days. They added a pop-up café, a flower market, a kids' art studio, lights, café tables and live music. Within about a year, two businesses had signed leases on that street, and the city council hired the organizers' firm to design a permanent walkable plaza there.<sup class="c"><a href="#s71">71</a></sup> The idea, called Better Block, has since spread to other cities.</p>
+<p><b>Bristol, England: parents close their own streets so kids can play.</b> The Playing Out model lets parents close their residential street to cars for a few hours a week so children can play outside. A University of Bristol study found more than 500 streets in 45 local council areas had taken part since 2016. Activity trackers showed the sessions made a meaningful contribution to children's daily exercise.<sup class="c"><a href="#s72">72</a></sup> It's cheap, run by parents, and makes a street feel like a place for kids.</p>
+<p><b>Main Street programs: volunteers rebuild downtowns.</b> Main Street America is a national network of local, mostly volunteer-run downtown groups. In 2023, its 1,188 local programs reported 1.66 million volunteer hours, 6,630 net new businesses and 35,162 net new jobs.<sup class="c"><a href="#s73">73</a></sup> Those numbers are self-reported, and they don't prove the programs caused the growth. But it's a proven way for a town to organize volunteers around its downtown.</p>
+</section>
+<figure class="chart">
+<div class="stats"><div class="stat"><div class="n r">1.66M</div><div class="l">volunteer hours logged by Main Street programs in 2023<sup class="c"><a href="#s73">73</a></sup></div></div><div class="stat"><div class="n">500+</div><div class="l">streets in England run parent-led play sessions<sup class="c"><a href="#s72">72</a></sup></div></div><div class="stat"><div class="n">2</div><div class="l">new businesses leased on Oak Cliff's block within a year<sup class="c"><a href="#s71">71</a></sup></div></div></div>
+</figure>
+<section>
+<p><b>What Ashland could copy.</b> A family-focused Better Block weekend in the Railroad District, with a play street, food carts and a kids' bike course. A monthly parent-run play street in a neighborhood with lots of young kids. A family committee that works with downtown businesses on kid-friendly hours and events. None of these need a vote, and each one is also a way for AFAM to meet families.</p>
 <p>Two of the biggest wins in Part 2 also skipped the ballot. Anonymous donors paid for the Kalamazoo Promise, and Murphy Oil paid for El Dorado's.<sup class="c"><a href="#s18">18</a></sup><sup class="c"><a href="#s19">19</a></sup></p>
 </section>
 <section>
@@ -488,40 +687,90 @@ ul.facts{padding-left:20px;margin:0 0 1.1em}ul.facts li{margin-bottom:.6em}
 <div class="part" id="p3"><span class="pn">Part 3</span><span class="pt">Coherent action</span><p>Coherent actions are steps that support each other. Each one makes the others work better. A list of unrelated good ideas isn't a strategy.</p></div>
 
 <section><h2 id="ch7"><span class="kick">Chapter 7</span><span class="ht">Five moves that hold each other up</span></h2>
-<p class="lead">Each move below says what to ask for, who decides, and how it helps the other four. Items marked "no vote needed" are things AFAM and its partners can start on their own. The rankings and pairings are my judgment from the research, not a published plan.</p>
+<p class="lead">Each move below says what to ask for, who decides, a first step to take this winter, and how it helps the other four. Items marked "no vote needed" are things AFAM and its partners can start on their own. The rankings and pairings are my judgment from the research, not a published plan.</p>
 </section>
 <figure class="chart wide">
-<h3>How the five moves connect</h3>
-<p class="cap">Each line is a way one move helps another. Hover or tap a move to highlight its links.</p>
+<h3>Start with Move 1. It makes every other move easier.</h3>
+<p class="cap">Each line means one move helps another. The more lines a move has, the more it unlocks. Move 1 is highlighted. Hover or tap any move to see its links.</p>
 <svg id="web" role="img" aria-label="Network diagram showing five moves and how each supports the others"></svg>
-<p class="srcl">Links are my reading of the case studies above.</p>
+<ol class="steps">
+<li><b>Now, no vote needed.</b> Move 1 (zoning changes for family-sized homes) and Move 5 (parents on city boards and the May 2027 school board ballot). Move 1 helps all four other moves. Move 5 is how every move gets decided.</li>
+<li><b>Next.</b> Move 3 (infant care), led by employers and donors, like Lewistown and Waterloo.</li>
+<li><b>Later, with votes in hand.</b> Move 2 (keeping homes for locals) and Move 4 (steady schools), which will likely need bonds.</li>
+</ol>
+<p class="srcl">Links and order are my reading of the case studies above, not a published plan.</p>
 </figure>
 <section>
 <div class="move"><p class="mn">Move 1</p><h3>Make family-sized small homes legal and cheaper to build</h3>
 <p class="who">Who decides: City Council and Planning Commission. No public vote needed.</p>
 <ul><li>Raise the backyard cottage limit in R-2 and R-3 from 500 square feet to one that fits two bedrooms.<sup class="c"><a href="#s30">30</a></sup></li><li>Ask the city to study Portland's rules, which led to family-sized triplexes at about half the price of a new house.<sup class="c"><a href="#s45">45</a></sup></li><li>Add a density bonus to cottage housing when units have 2 or more bedrooms.<sup class="c"><a href="#s30">30</a></sup></li><li>Charge road and park fees by home size, like water and sewer already are, so a 1,000 square foot home stops paying the same as a 3,000 square foot one.<sup class="c"><a href="#s33">33</a></sup></li><li>Ask that the city's housing goals count 2 and 3 bedroom homes, not only total homes, including in the Climate Friendly Areas.<sup class="c"><a href="#s30">30</a></sup></li></ul>
+<p class="first"><b>First step:</b> Ask the Planning Commission to add the backyard cottage cap and cottage density bonus to its 2027 work plan. Bring five parents to speak at its January 12, 2027 meeting (second Tuesday, 7 p.m.).</p>
 <p class="hl">Helps: more homes for teachers (Move 4) and child care workers (Move 3).</p></div>
 
 <div class="move"><p class="mn">Move 2</p><h3>Keep existing homes for people who work here</h3>
 <p class="who">Who decides: Council to design it. Voters, if it's paid for with a bond.<sup class="c"><a href="#s27">27</a></sup></p>
 <ul><li>Ask the city to study a Vail-style program that pays owners to deed-restrict homes for local workers.<sup class="c"><a href="#s17">17</a></sup></li><li>Help older owners who want to downsize, or rent a backyard cottage to a young family. Move 1 makes that easier.</li><li>Press employers through the Chamber of Commerce to help workers with down payments or rent.</li><li><b>No vote needed:</b> start a home-sharing match program with a local nonprofit, modeled on HomeShare Vermont.<sup class="c"><a href="#s37">37</a></sup></li></ul>
-<p class="hl">Helps: frees homes without new land, and gives the voting bloc (Move 5) a concrete measure to campaign for.</p></div>
+<p class="first"><b>First step:</b> Ask the Housing and Human Services Advisory Committee to put home-sharing and the Vail idea on an agenda, and find one local nonprofit willing to run matches.</p>
+<p class="hl">Helps: frees homes without new land, and gives family voters (Move 5) a concrete measure to campaign for.</p></div>
 
 <div class="move"><p class="mn">Move 3</p><h3>Add infant and toddler care spots</h3>
 <p class="who">Who decides: providers, employers, SOU and the county. Mostly not the council.</p>
 <ul><li>Pitch child care to employers as a hiring tool, and ask them to co-fund infant spots.</li><li>Work with SOU's early childhood programs on new spots and a pipeline of workers.</li><li><b>No vote needed:</b> do what Lewistown did. Bring employers, churches and providers to one table, and look for empty buildings to rent cheaply.<sup class="c"><a href="#s34">34</a></sup> Bellview Elementary is about to close. Ask the school board whether it could house infant care. (That last idea is mine, not from a study.)</li><li>Start a "grandfriends" volunteer network, Nagi-style.<sup class="c"><a href="#s21">21</a></sup></li></ul>
+<p class="first"><b>First step:</b> Host one meeting with the three or four biggest local employers, SOU, the school district and existing providers. Ask each to name one thing it could put in: space, money or staff. Bring the result to the city's affordable child care committee.</p>
 <p class="hl">Helps: parents can only take Ashland jobs and homes if their kids have care.</p></div>
 
 <div class="move"><p class="mn">Move 4</p><h3>Steady the schools</h3>
 <p class="who">Who decides: school board, and voters for any bond.</p>
 <ul><li>Back staff housing, modeled on Durango.<sup class="c"><a href="#s24">24</a></sup></li><li>Explore an Ashland Promise with SOU and a foundation or major donor.<sup class="c"><a href="#s18">18</a></sup><sup class="c"><a href="#s19">19</a></sup></li><li>Ask the district to publish kindergarten enrollment and local births every year.</li><li><b>No vote needed:</b> recruit retirees as reading tutors, modeled on Experience Corps.<sup class="c"><a href="#s38">38</a></sup></li></ul>
+<p class="first"><b>First step:</b> At the next school board meeting, ask the district to publish kindergarten enrollment and local births each fall. Recruit ten retirees as reading tutors for the 2027-28 school year.</p>
 <p class="hl">Helps: stable schools keep the families that Moves 1 to 3 bring in.</p></div>
 
-<div class="move"><p class="mn">Move 5</p><h3>Build a family voting bloc</h3>
-<p class="who">Who decides: you. This is AFAM's unique lever, for the moves that need money.</p>
-<ul><li>Ask every council and school board candidate the same questions about housing, child care and schools. Publish the answers.</li><li>Get members onto the Planning Commission and city housing advisory committees, where zoning changes start.</li><li>Back candidates with kids in Ashland schools.</li><li>When a housing or school measure reaches the ballot, run the campaign. Measure 15-243 means more decisions will be made by voters, not the council.<sup class="c"><a href="#s28">28</a></sup></li><li>Run a family welcome network and collect stories from families who left. Local stories win votes.</li></ul>
-<p class="hl">Helps: every other move that costs money needs this one.</p></div>
+<div class="move"><p class="mn">Move 5</p><h3>Get families into the rooms where decisions are made</h3>
+<p class="who">Who decides: you. This is AFAM's biggest lever, and it powers every other move.</p>
+<p>Every move above runs through a city body: the Planning Commission writes zoning, the Budget Committee sets spending, the Parks Commission runs parks, the school board runs schools, and voters approve bonds. Right now, the people in those rooms are mostly not young parents. The research on who shows up is clear:</p>
+<ul>
+<li><b>Public meetings tilt older and toward homeowners.</b> Boston University researchers read three years of meeting minutes from 97 Massachusetts towns. Nearly two-thirds of people who spoke about new housing opposed it, and speakers were mostly older homeowners.<sup class="c"><a href="#s74">74</a></sup></li>
+<li><b>Low-turnout elections tilt older too.</b> In off-cycle elections, older voters made up nearly half the electorate, 20% to 40% more than in presidential elections. In three of four states studied, school tax and bond measures failed more often in those elections.<sup class="c"><a href="#s75">75</a></sup></li>
+<li><b>School board races are won with a few thousand votes.</b> In May 2025, turnout across Jackson County was 12.8%, and Ashland school board winners got between about 2,100 and 2,400 votes.<sup class="c"><a href="#s76">76</a></sup> Ashland has about 1,591 households with kids.<sup class="c"><a href="#s1">1</a></sup> If their parents voted together in May, they could decide every school board race. That last point is my math, not a study.</li>
+</ul>
+<p class="first"><b>First step:</b> Apply for the open Citizens' Budget Committee seat before February 5, 2027.<sup class="c"><a href="#s77">77</a></sup> Then recruit two parents to file for the school board seats on the May 2027 ballot.</p>
+<p class="hl">Helps: every other move. Zoning, fees, child care money and bonds all pass through these seats.</p></div>
 </section>
+<figure class="chart wide">
+<h3>The seat map: where AFAM needs people</h3>
+<p class="cap">City and school bodies that shape family life, how you get a seat, and what each one controls. Red marks the ones that matter most for families.</p>
+<div class="seats">
+<div class="st r"><p class="sk">Elected</p><h4>School Board</h4><p class="ssize">5 seats, 4-year terms</p><p>Runs the schools: closures, budgets, bonds, staff housing.</p><p class="snext"><b>Next:</b> May 18, 2027 election. Filing closes about March 18 (confirm with Jackson County Elections).</p></div>
+<div class="st r"><p class="sk">Appointed</p><h4>Planning Commission</h4><p class="ssize">7 seats, terms end Dec. 31</p><p>Writes the zoning rules in Move 1: cottage size, density, housing types.<sup class="c"><a href="#s78">78</a></sup></p><p class="snext"><b>How:</b> Mayor appoints, council confirms. Apply now so you're on file when a seat opens.<sup class="c"><a href="#s79">79</a></sup><sup class="c"><a href="#s80">80</a></sup></p></div>
+<div class="st r"><p class="sk">Appointed</p><h4>Citizens' Budget Committee</h4><p class="ssize">7 residents + 7 elected officials, 4-year terms</p><p>Approves the city budget and sets the property tax rate. This is where child care grants get cut or kept.<sup class="c"><a href="#s77">77</a></sup></p><p class="snext"><b>Next:</b> 1 seat opening in 2027. Apply by Feb. 5, 2027.<sup class="c"><a href="#s79">79</a></sup></p></div>
+<div class="st"><p class="sk">Elected</p><h4>City Council and Mayor</h4><p class="ssize">6 councilors and a mayor, mostly 4-year terms</p><p>Final say on zoning, fees and what goes to the ballot.</p><p class="snext"><b>Next:</b> November 2028. Filing opens in June. It takes 25 voter signatures and no fee.<sup class="c"><a href="#s81">81</a></sup></p></div>
+<div class="st"><p class="sk">Elected</p><h4>Parks and Recreation Commission</h4><p class="ssize">5 seats, 4-year terms</p><p>Controls park land and parks money, including youth programs, fields, the pool and trails.</p><p class="snext"><b>Next:</b> November 2028.<sup class="c"><a href="#s81">81</a></sup></p></div>
+<div class="st"><p class="sk">Appointed</p><h4>Housing and Human Services Advisory Committee</h4><p class="ssize">Advises the council</p><p>Housing programs and the city's housing strategy.</p><p class="snext"><b>How:</b> Mayor appoints, council confirms.<sup class="c"><a href="#s79">79</a></sup><sup class="c"><a href="#s80">80</a></sup></p></div>
+<div class="st"><p class="sk">Appointed</p><h4>Affordable Child Care Committee</h4><p class="ssize">Ad hoc, 7 members</p><p>The city's child care plan and grants.<sup class="c"><a href="#s82">82</a></sup></p><p class="snext"><b>How:</b> Attend its monthly meeting (first Thursday, 11 a.m.) and ask how to join.<sup class="c"><a href="#s82">82</a></sup></p></div>
+<div class="st"><p class="sk">Appointed</p><h4>Transportation Advisory Committee</h4><p class="ssize">Advises the council</p><p>Safe routes to school, bike lanes, street design.</p><p class="snext"><b>How:</b> Mayor appoints, council confirms.<sup class="c"><a href="#s79">79</a></sup></p></div>
+<div class="st"><p class="sk">Appointed</p><h4>Climate and Environment Committee</h4><p class="ssize">2 open seats now</p><p>Advises on climate policy, which overlaps with the Climate Friendly Areas where taller, denser housing is allowed.</p><p class="snext"><b>Next:</b> Open now.<sup class="c"><a href="#s79">79</a></sup></p></div>
+</div>
+<p class="srcl">Appointed seats: anyone who lives in Ashland can apply on the city's committee application. A person can hold up to two regular board seats at once.<sup class="c"><a href="#s80">80</a></sup> Seat counts and dates are from city pages as of December 2026. Check them before applying.</p>
+</figure>
+<section>
+<h3 class="sub">A 12-month calendar</h3>
+<p>Concrete dates for 2027. Each one is something a small group of parents can do.</p>
+</section>
+<figure class="chart wide">
+<ol class="cal">
+<li><span class="cd">Now</span><span class="ct">Apply for the open Climate and Environment seats and file applications for Planning Commission and Housing and Human Services, so names are on file.<sup class="c"><a href="#s79">79</a></sup></span></li>
+<li class="r"><span class="cd">Jan. 12</span><span class="ct">Planning Commission meeting. Five parents ask for backyard cottage and cottage-cluster changes in the 2027 work plan.<sup class="c"><a href="#s78">78</a></sup></span></li>
+<li class="r"><span class="cd">Feb. 5</span><span class="ct">Budget Committee application deadline.<sup class="c"><a href="#s79">79</a></sup></span></li>
+<li><span class="cd">February</span><span class="ct">Send every school board candidate the same five questions on housing, child care and enrollment. Publish the answers.</span></li>
+<li class="r"><span class="cd">~Mar. 18</span><span class="ct">School board filing deadline. Have two family candidates filed.</span></li>
+<li><span class="cd">Mar. to May</span><span class="ct">City budget hearings. Show up to keep child care grants and youth programs funded.<sup class="c"><a href="#s77">77</a></sup></span></li>
+<li class="r"><span class="cd">May 18</span><span class="ct">School board election. Goal: 2,500 votes from families for the candidates AFAM backs.</span></li>
+<li><span class="cd">Summer</span><span class="ct">A family Better Block weekend. Sign up every family that comes for AFAM's list.</span></li>
+<li><span class="cd">Fall</span><span class="ct">Publish the first scorecard (Chapter 8): kindergarten count, homes permitted, child care spots, and how many AFAM members hold city seats.</span></li>
+<li><span class="cd">Nov. 2027 to June 2028</span><span class="ct">Recruit council and Parks Commission candidates for November 2028. Filing opens in June 2028.<sup class="c"><a href="#s81">81</a></sup></span></li>
+</ol>
+<p class="srcl">Dates are from city pages and Oregon's standard election calendar. The March 18 filing date is my calculation (61 days before the election). Confirm it with Jackson County Elections.</p>
+</figure>
 
 <section><h2 id="ch8"><span class="kick">Chapter 8</span><span class="ht">How to keep score</span></h2>
 <p class="lead">Pick a few numbers and report them every year. If they move, the strategy is working. If they don't, change course.</p>
@@ -534,6 +783,7 @@ ul.facts{padding-left:20px;margin:0 0 1.1em}ul.facts li{margin-bottom:.6em}
 <div class="stat"><div class="n">500</div><div class="l">square foot cap on backyard cottages in R-2 and R-3<sup class="c"><a href="#s30">30</a></sup></div></div>
 <div class="stat"><div class="n">14%</div><div class="l">of county babies and toddlers with a child care spot<sup class="c"><a href="#s16">16</a></sup></div></div>
 <div class="stat"><div class="n">47.7</div><div class="l">median age (Oregon 40.4)<sup class="c"><a href="#s1">1</a></sup></div></div>
+<div class="stat"><div class="n r">0</div><div class="l">city and school seats AFAM members hold today (the number to grow)</div></div>
 </div>
 </figure>
 
@@ -549,7 +799,7 @@ ul.facts{padding-left:20px;margin:0 0 1.1em}ul.facts li{margin-bottom:.6em}
 <section class="band src" id="sources"><div class="inner">
 <h2>Sources</h2>
 <ol>
-<li id="s1"><span class="sn">1</span><span>U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates, tables B01001, B01002, B07001, B11005, B25003, B25007, B25034, B25077, B19013. Accessed through <a href="https://censusreporter.org/profiles/16000US4103050-ashland-or/">Census Reporter</a>.</span></li>
+<li id="s1"><span class="sn">1</span><span>U.S. Census Bureau, American Community Survey 2020-2024 5-year estimates, tables B01001, B01002, B07001, B11005, B25003, B25007, B25034, B25077, B19013, C24010, B08301, B07013, B25038. Accessed through <a href="https://censusreporter.org/profiles/16000US4103050-ashland-or/">Census Reporter</a>.</span></li>
 <li id="s2"><span class="sn">2</span><span>Ashland School District, "District Enrollment and Exit Counts," October 2025. <a href="https://meetings.boardbook.org/Documents/DownloadPDF/b13eeb6f-1d7f-4591-a19b-b7f3fbca3014?org=1537">Board document</a>.</span></li>
 <li id="s3"><span class="sn">3</span><span>OPB, "Ashland School Board votes to close Bellview and TRAILS as enrollment declines," Dec. 18, 2026. <a href="https://www.opb.org/article/2026/12/18/ashland-school-board-votes-close-bellview-trails-enrollment-declines/">Link</a>.</span></li>
 <li id="s4"><span class="sn">4</span><span>Ashland School District, "2025 Consolidation Process Recommendation," Nov. 13, 2025 (peak of 2,950 students in 2017-18, per ODE). <a href="https://meetings.boardbook.org/Documents/DownloadPDF/9fec7b80-87c6-4a02-99d3-627844f4ebc9?org=1537">Board document</a>.</span></li>
@@ -594,6 +844,43 @@ ul.facts{padding-left:20px;margin:0 0 1.1em}ul.facts li{margin-bottom:.6em}
 <li id="s43"><span class="sn">43</span><span>Diamond, McQuade and Qian, "The Effects of Rent Control Expansion on Tenants, Landlords, and Inequality: Evidence from San Francisco," American Economic Review, 2019 (NBER WP 24181). <a href="https://nber.org/papers/w24181">Link</a>.</span></li>
 <li id="s44"><span class="sn">44</span><span>Marantz, Elmendorf and Kim, "Evaluating California's Accessory Dwelling Unit Reforms," NYU Furman Center. <a href="https://furmancenter.org/files/Evaluating_California’s_Accessory_Dwelling_Unit_Reforms_508.pdf">PDF</a>.</span></li>
 <li id="s45"><span class="sn">45</span><span>City of Portland Bureau of Planning and Sustainability, "Portland sees significant production of middle housing," Feb. 4, 2025. <a href="https://www.portland.gov/bps/planning/rip2/news/2025/2/4/portland-sees-significant-production-middle-housing-resulting">Link</a>.</span></li>
+<li id="s46"><span class="sn">46</span><span>U.S. Census Bureau, LEHD Origin-Destination Employment Statistics (LODES 8), Oregon, 2023: workplace, residence and origin-destination files, Ashland city blocks. Also viewable in <a href="https://onthemap.ces.census.gov/">OnTheMap</a>. <a href="https://lehd.ces.census.gov/data/">Data</a>.</span></li>
+<li id="s47"><span class="sn">47</span><span>Ashland.news, "Ashland sees a tourism resurgence," June 3, 2026 (reporting Travel Ashland's presentation to City Council, May 19, 2026). <a href="https://ashland.news/ashland-sees-a-tourism-resurgence/">Link</a>.</span></li>
+<li id="s48"><span class="sn">48</span><span>OPB, "Oregon Shakespeare Festival had a financially successful 2025 season," Jan. 22, 2026. <a href="https://www.opb.org/article/2026/01/22/oregon-shakespeare-festival-financially-successful-2025-season/">Link</a>.</span></li>
+<li id="s49"><span class="sn">49</span><span>City of Ashland, "Your Taxes at Work" (transient lodging tax and food and beverage tax). <a href="https://ashlandoregon.gov/YourTaxesAtWork">Link</a>.</span></li>
+<li id="s50"><span class="sn">50</span><span>Ashland Parks and Recreation, PROS Plan Youth and Family Focus Group (survey July 1 to Aug. 15, 2025) and Livability and Economic Development Focus Group (citing the 2024 Ashland Livability Survey). <a href="https://ashlandoregon.gov/DocumentCenter/View/3945">Youth and family</a>, <a href="https://ashlandoregon.gov/DocumentCenter/View/3944">Livability</a>.</span></li>
+<li id="s51"><span class="sn">51</span><span>Ashland.news, "Former Ashland City Councilor files complaint over bike trail," Nov. 26, 2025. <a href="https://ashland.news/former-ashland-city-councilor-files-complaint-over-bike-trail/">Link</a>.</span></li>
+<li id="s52"><span class="sn">52</span><span>Ashland.news, "Mt. Ashland mountain bikers have a new jump line trail," Aug. 20, 2025. <a href="https://ashland.news/mt-ashland-mountain-bikers-have-a-new-jump-line-trail/">Link</a>.</span></li>
+<li id="s53"><span class="sn">53</span><span>Earth Economics for Oregon Parks and Recreation Department, "Economic Analysis of Outdoor Recreation in Oregon, 2022 Update," 2024. <a href="https://www.oregon.gov/oprd/PRP/Documents/2024.07.17%20Economic%20analysis%20of%20outdoor%20recreation%20in%20OR%20-%202022%20update.pdf">PDF</a>.</span></li>
+<li id="s54"><span class="sn">54</span><span>Reeder and Brown, "Recreation, Tourism, and Rural Well-Being," USDA Economic Research Service, ERR-7, 2005. <a href="https://ers.usda.gov/publications/46127">Link</a>.</span></li>
+<li id="s55"><span class="sn">55</span><span>Oregon Employment Department, "Rogue Valley Travel Impacts 2024" (Dean Runyan Associates data). <a href="https://qualityinfo.org/-/rogue-valley-travel-impacts-2024">Link</a>.</span></li>
+<li id="s56"><span class="sn">56</span><span>U.S. Census Bureau, "Why People Move: Housing, Family and Employment," Sept. 2023 (CPS ASEC 2022). <a href="https://www.census.gov/library/stories/2023/09/why-people-move.html">Link</a>.</span></li>
+<li id="s57"><span class="sn">57</span><span>National Association of Realtors, "2025 Home Buyers and Sellers Generational Trends," Exhibit 2-7. <a href="https://www.nar.realtor/sites/default/files/2025-04/2025-home-buyers-and-sellers-generational-trends-04-01-2025.pdf">PDF</a>.</span></li>
+<li id="s58"><span class="sn">58</span><span>Headwaters Economics, "Recreation Counties Attract New Residents and Higher Incomes," Jan. 2019. <a href="https://headwaterseconomics.org/economic-development/trends-performance/recreation-counties-attract/">Link</a>.</span></li>
+<li id="s59"><span class="sn">59</span><span>Ashland.news, "Ashland superintendent reflects on both gains, areas for improvement in state assessment," Oct. 15, 2025 (Oregon Department of Education 2024-25 results). <a href="https://ashland.news/ashland-superintendent-reflects-on-both-gains-areas-for-improvement-in-state-assessment/">Link</a>.</span></li>
+<li id="s60"><span class="sn">60</span><span>City of Ashland, Housing Production Strategy, 2023. <a href="https://www.ashlandoregon.gov/DocumentCenter/View/3223/Housing-Production-Strategy-2023-PDF">PDF</a>.</span></li>
+<li id="s61"><span class="sn">61</span><span>City of Portland, "Accessory dwelling unit zoning." <a href="https://www.portland.gov/ppd/zoning-land-use/zoning-code-overview/adu-zoning">Link</a>.</span></li>
+<li id="s62"><span class="sn">62</span><span>City of Bend, "Accessory Dwelling Unit Code Requirements." <a href="https://www.bendoregon.gov/services/permits-licenses/adu-resources-hub/code-requirements">Link</a>.</span></li>
+<li id="s63"><span class="sn">63</span><span>U.S. Census Bureau, Characteristics of New Housing, 2025 highlights. <a href="https://www.census.gov/construction/chars/highlights.html">Link</a>.</span></li>
+<li id="s64"><span class="sn">64</span><span>Ashland.news, "Waiting and hoping at Mt. Ashland," Jan. 3, 2024. <a href="https://ashland.news/waiting-and-hoping-at-mt-ashland/">Link</a>.</span></li>
+<li id="s65"><span class="sn">65</span><span>Ashland.news, "After brief opening, Mt. Ashland Ski Area ski operations pausing indefinitely," Dec. 31, 2025. <a href="https://ashland.news/?p=73544">Link</a>.</span></li>
+<li id="s66"><span class="sn">66</span><span>USDA Forest Service, Rogue River-Siskiyou National Forest, "Ashland Trails Project" (decision Dec. 2015). <a href="https://www.fs.usda.gov/r06/rogue-siskiyou/projects/39748">Link</a>.</span></li>
+<li id="s67"><span class="sn">67</span><span>Oregon Department of Land Conservation and Development, "Housing Choices (House Bill 2001)." <a href="https://www.oregon.gov/lcd/UP/Pages/Housing-Choices.aspx">Link</a>.</span></li>
+<li id="s68"><span class="sn">68</span><span>Utah State University Extension, GNAR Initiative blog, "Place attachment in Teton County" (University of Wyoming thesis research, 16 interviews, 2024; unpublished). <a href="https://extension.usu.edu/gnar/gnarly_blog/teton-place-attachment">Link</a>.</span></li>
+<li id="s69"><span class="sn">69</span><span>Mast, "JUE Insight: The effect of new market-rate housing construction on the low-income housing market," Journal of Urban Economics, 2023; summarized in Federal Reserve Bank of Minneapolis, "How new apartments create opportunities for all," 2024. <a href="https://www.minneapolisfed.org/article/2024/how-new-apartments-create-opportunities-for-all">Link</a>.</span></li>
+<li id="s70"><span class="sn">70</span><span>Gallup and Knight Foundation, "Soul of the Community" 2010 (26 communities, 15,200 interviews). <a href="https://news.gallup.com/poll/144476/social-offerings-openness-key-community-attachment.aspx">Link</a>.</span></li>
+<li id="s71"><span class="sn">71</span><span>Smart Growth America, "The Better Block project shows how changing a street can change a neighborhood," Aug. 2011. <a href="https://www.smartgrowthamerica.org/knowledge-hub/news/the-better-block-project-shows-how-changing-a-street-can-change-a-neighborhood/">Link</a>.</span></li>
+<li id="s72"><span class="sn">72</span><span>University of Bristol, "Regular road closures for children's play," July 2017 (Street Play Project). <a href="https://www.bristol.ac.uk/news/2017/july/street-play.html">Link</a>.</span></li>
+<li id="s73"><span class="sn">73</span><span>Main Street America, "Announcing the 2024 Main Street America Designated Communities and collective impact of local programs in 2023." <a href="https://es.mainstreet.org/the-latest/news/main-spotlight-announcing-the-2024-main-street-america-designated-communities-and-collective-impact-of-local-programs-in-2023">Link</a>.</span></li>
+<li id="s74"><span class="sn">74</span><span>Einstein, Palmer and Glick, "Who Participates in Local Government? Evidence from Meeting Minutes," Perspectives on Politics, 2019; summarized in Planetizen, Aug. 31, 2018. <a href="https://www.planetizen.com/node/100371">Link</a>.</span></li>
+<li id="s75"><span class="sn">75</span><span>Kogan, Lavertu and Peskowitz, "Election Timing, Electorate Composition, and Policy Outcomes," American Journal of Political Science, 2018 (author summary). <a href="https://ajps.org/2018/04/17/off-cycle-and-over-the-hill-how-election-timing-affects-voter-composition-and-policy-outcomes/">Link</a>.</span></li>
+<li id="s76"><span class="sn">76</span><span>Ashland.news, "Local races: Results from contested seats in the May 20 special election," May 21, 2025 (unofficial results). <a href="https://ashland.news/local-races-results-from-contested-seats-in-the-may-20-special-election/">Link</a>.</span></li>
+<li id="s77"><span class="sn">77</span><span>City of Ashland, Citizens' Budget Committee. <a href="https://ashlandoregon.gov/citizensbudgetcommittee">Link</a>.</span></li>
+<li id="s78"><span class="sn">78</span><span>City of Ashland, Planning Commission. <a href="https://ashlandoregon.gov/648/Planning-Commission">Link</a>.</span></li>
+<li id="s79"><span class="sn">79</span><span>City of Ashland, "Serve on a Committee" (vacancies and application). <a href="https://www.ashlandoregon.gov/749/Serve-on-a-Committee">Link</a>.</span></li>
+<li id="s80"><span class="sn">80</span><span>Ashland Municipal Code 2.04.090, appointments to advisory boards and commissions. <a href="https://ashland.municipal.codes/AMC/2.04.090">Link</a>.</span></li>
+<li id="s81"><span class="sn">81</span><span>City of Ashland, Elections. <a href="https://ashlandoregon.gov/540/Elections">Link</a>.</span></li>
+<li id="s82"><span class="sn">82</span><span>City of Ashland, Affordable Childcare Ad Hoc Committee. <a href="https://ashlandoregon.gov/932/Ad-Hoc---Affordable-Childcare-Ad-Hoc-Com">Link</a>.</span></li>
 </ol>
 </div></section>
 <div id="tip" role="tooltip"></div>
@@ -723,7 +1010,7 @@ function drawSlopes(){
   const lo=-25,hi=45,sy=v=>t+(hi-v)/(hi-lo)*(h-t-b),x0=l+14,x1=w-r;
   let o='';
   [-20,0,20,40].forEach(v=>o+=`<line x1="${l}" x2="${w-r+14}" y1="${sy(v)}" y2="${sy(v)}" style="stroke:${v===0?'var(--gray)':'var(--line)'};stroke-width:${v===0?1.5:1}"/><text x="${l-8}" y="${sy(v)+4}" text-anchor="end" font-size="12" style="fill:var(--soft)">${v>0?'+':''}${v}%</text>`);
-  const L=[['People 65+',39.2,'4,572','6,362','var(--ash)'],['Students',-16.7,'2,950','2,456','var(--b2)']];
+  const L=[['People 65+',39.2,'4,572','6,362','var(--ash)'],['K-12 students',-16.7,'2,950','2,456','var(--b2)']];
   L.forEach(d=>{o+=`<line x1="${x0}" y1="${sy(0)}" x2="${x1}" y2="${sy(d[1])}" style="stroke:${d[4]};stroke-width:3"/><circle cx="${x1}" cy="${sy(d[1])}" r="6" style="fill:${d[4]}"/><circle cx="${x1}" cy="${sy(d[1])}" r="14" style="fill:transparent" data-tip="${d[0]}: ${d[2]} to ${d[3]} (${d[1]>0?'+':''}${d[1]}%)"/>`;
     o+=`<text x="${x1+12}" y="${sy(d[1])-2}" font-size="14.5" font-weight="700">${d[0]}</text><text x="${x1+12}" y="${sy(d[1])+15}" font-size="13" style="fill:var(--soft)">${d[1]>0?'+':''}${d[1]}% (${d[3]})</text>`});
   o+=`<circle cx="${x0}" cy="${sy(0)}" r="6" style="fill:var(--ink)"/>`;
@@ -771,20 +1058,20 @@ bb('bbJ',14,'Jackson County');{const e=$('lew');if(e){e.innerHTML=Array.from({le
 
 /* Five moves network */
 function drawWeb(){
-  const svg=$('web');if(!svg)return;const w=W(svg),narrow=w<520,h=narrow?380:340;
-  const N=[['1','Small family homes'],['2','Keep homes local'],['3','Infant care'],['4','Steady schools'],['5','Family voting bloc']];
+  const svg=$('web');if(!svg)return;const w=W(svg),narrow=w<520,h=narrow?420:370;
+  const N=[['1','Small family homes'],['2','Keep homes local'],['3','Infant care'],['4','Steady schools'],['5','Seats and votes']];
   const cx=w/2,cy=h/2+6,R=Math.min(w*0.36,h*0.38);
   const P=N.map((n,i)=>{const a=-Math.PI/2+i*2*Math.PI/5;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]});
-  const E=[[0,1,'Bigger cottages give older owners a reason to rent to a family'],[0,2,'More small homes house child care workers'],[0,3,'Homes teachers can afford keep them in Ashland schools'],[1,3,'Locals-only homes can go to school staff'],[2,3,'Care for babies brings in families who later fill kindergarten'],[1,4,'A deed program at scale needs a bond, so it needs votes'],[3,4,'Staff housing and school bonds need votes'],[0,4,'Seats on planning bodies move zoning changes']];
+  const E=[[0,1,'Bigger cottages give older owners a reason to rent to a family'],[0,2,'More small homes house child care workers'],[0,3,'Homes teachers can afford keep them in Ashland schools'],[1,3,'Locals-only homes can go to school staff'],[2,3,'Care for babies brings in families who later fill kindergarten'],[1,4,'A deed program at scale needs a bond, so it needs votes'],[3,4,'Staff housing and school bonds need votes'],[0,4,'Parents on the Planning Commission move zoning changes']];
   let o='';
   E.forEach((e,k)=>{const a=P[e[0]],b=P[e[1]];o+=`<line class="we" data-a="${e[0]}" data-b="${e[1]}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" style="stroke:var(--b2);stroke-width:2"/><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" style="stroke:transparent;stroke-width:16" data-tip="Move ${e[0]+1} and Move ${e[1]+1}: ${esc(e[2])}"/>`});
-  N.forEach((n,i)=>{const [x,y]=P[i],red=i===4,lab=n[1];const top=i===0,bottom=i===2||i===3,side=!top&&!bottom;let anc='middle',tx=x,ty=top?y-30:y+40;
-    if(side&&!narrow){anc=x<cx?'end':'start';tx=x<cx?x-28:x+28;ty=y+5}
+  const deg=N.map((_,i)=>E.filter(e=>e[0]===i||e[1]===i).length);N.forEach((n,i)=>{const [x,y]=P[i],red=i===0,lab=n[1],sub='helps '+deg[i]+' other moves';const top=i===0,bottom=i===2||i===3,side=!top&&!bottom;let anc='middle',tx=x,ty=top?y-(36+deg[i]*2):y+(32+deg[i]*2);
+    if(side&&!narrow){anc=x<cx?'end':'start';tx=x<cx?x-28:x+28;ty=y-3}
     if(side&&narrow){tx=Math.max(62,Math.min(w-62,x));ty=y+40}
-    o+=`<g class="wn" data-i="${i}" tabindex="0"><circle cx="${x}" cy="${y}" r="20" style="fill:${red?'var(--red)':'var(--ink)'}"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--bg);stroke:none">${n[0]}</text><text x="${tx}" y="${ty}" text-anchor="${anc}" font-size="${narrow?13:14.5}" font-weight="600">${esc(lab)}</text></g>`});
+    o+=`<g class="wn" data-i="${i}" tabindex="0"><circle cx="${x}" cy="${y}" r="${14+deg[i]*2}" style="fill:${red?'var(--red)':'var(--ink)'}"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--bg);stroke:none">${n[0]}</text><text x="${tx}" y="${ty}" text-anchor="${anc}" font-size="${narrow?13:14.5}" font-weight="600">${esc(lab)}<tspan x="${tx}" dy="1.2em" font-weight="400" style="fill:var(--muted,#666)">${sub}</tspan></text></g>`});
   svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';svg.innerHTML=o;
   const hi=i=>svg.querySelectorAll('.we').forEach(l=>{const on=i==null||l.dataset.a==i||l.dataset.b==i;l.style.stroke=i!=null&&on?'var(--red)':'var(--b2)';l.style.opacity=on?1:.25;l.style.strokeWidth=i!=null&&on?3:2});
-  svg.querySelectorAll('.wn').forEach(g=>{const i=g.dataset.i;g.addEventListener('mouseenter',()=>hi(i));g.addEventListener('mouseleave',()=>hi(null));g.addEventListener('focus',()=>hi(i));g.addEventListener('blur',()=>hi(null));g.addEventListener('click',()=>hi(i))});
+  hi(0);svg.querySelectorAll('.wn').forEach(g=>{const i=g.dataset.i;g.addEventListener('mouseenter',()=>hi(i));g.addEventListener('mouseleave',()=>hi(0));g.addEventListener('focus',()=>hi(i));g.addEventListener('blur',()=>hi(0));g.addEventListener('click',()=>hi(i))});
 }
 document.querySelectorAll('.sq').forEach(d=>{const n=+d.dataset.n;d.innerHTML='<i></i>'.repeat(n)});
 
